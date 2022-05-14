@@ -6,11 +6,6 @@ public class Client {
     private String firstName;
     private String lastName;
     private String phoneNumber;
-    /*
-    private String address;
-    private String city;
-    private String state;
-    private String zip;*/
 
     public Client(String email, String firstName, String lastName, String phoneNumber) {
         this.email = email;

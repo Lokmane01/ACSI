@@ -19,6 +19,8 @@ import com.google.firebase.database.FirebaseDatabase;
 import java.util.Objects;
 
 public class Home extends AppCompatActivity {
+    static String clientId;
+
     Button signOut;
     FirebaseAuth auth;
     DatabaseReference ref;
