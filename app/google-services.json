@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "673161615773",
+    "project_id": "acsi-297d2",
+    "storage_bucket": "acsi-297d2.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:673161615773:android:1aaaf2a2b7499c3b5c7774",
+        "android_client_info": {
+          "package_name": "com.lk.acsiapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "673161615773-ed5otpg8potliu9ejecm2r251s9imil5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCiuI2m9JuCJmh9ZxXTG5hRf5AiwAxYOFc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "673161615773-ed5otpg8potliu9ejecm2r251s9imil5.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
