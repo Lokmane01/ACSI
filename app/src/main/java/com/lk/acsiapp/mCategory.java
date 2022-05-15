@@ -1,0 +1,96 @@
+package com.lk.acsiapp;
+
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.widget.ImageView;
+
+import androidx.annotation.NonNull;
+
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.storage.FirebaseStorage;
+import com.google.firebase.storage.StorageReference;
+
+import java.util.ArrayList;
+
+public class mCategory {
+    private String id;
+    private String name;
+    private String imgName;
+
+    public mCategory(String name, String imgName) {
+        this.name = name;
+        this.imgName = imgName;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getImgName() {
+        return imgName;
+    }
+
+    public void setImgName(String imgName) {
+        this.imgName = imgName;
+    }
+
+    interface GetCategories{
+        void getAll(ArrayList<mCategory> categories);
+    }
+    public static void getAllCategories(GetCategories getCategories){
+        DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("mCategories");
+        ArrayList<mCategory> mCategories = new ArrayList<mCategory>();
+        ref.get().addOnCompleteListener(new OnCompleteListener<DataSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DataSnapshot> task) {
+                if(task.isSuccessful())
+                    for(DataSnapshot ds:task.getResult().getChildren()){
+                        mCategories.add(ds.getValue(mCategory.class));
+                    }
+                getCategories.getAll(mCategories);
+            }
+        });
+
+    }
+
+    interface GetImage{
+        void Image(Bitmap bitmap);
+    }
+    public static void getCategoryImg(String imgName, GetImage getImage){
+        StorageReference islandRef = FirebaseStorage.getInstance().getReference().child("images/categories/"+imgName);
+
+        final long ONE_MEGABYTE = 1024 * 1024;
+        islandRef.getBytes(ONE_MEGABYTE).addOnSuccessListener(new OnSuccessListener<byte[]>() {
+            @Override
+            public void onSuccess(byte[] bytes) {
+                Bitmap bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.length);
+                getImage.Image(bitmap);
+
+            }
+        }).addOnFailureListener(new OnFailureListener() {
+            @Override
+            public void onFailure(@NonNull Exception exception) {
+                // Handle any errors
+            }
+        });
+    }
+}

@@ -5,12 +5,14 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseReference;
@@ -25,13 +27,15 @@ public class Home extends AppCompatActivity {
     FirebaseAuth auth;
     DatabaseReference ref;
 
-    TextView h;
+    private static com.google.android.material.bottomnavigation.BottomNavigationView bottomNavigationView;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
         signOut = findViewById(R.id.signOut);
-        h = findViewById(R.id.h);
+
+        bottomNavigationView=findViewById(R.id.bottomNavigationView);
+
         auth = FirebaseAuth.getInstance();
 
         signOut.setOnClickListener(new View.OnClickListener() {
@@ -43,15 +47,28 @@ public class Home extends AppCompatActivity {
             }
         });
 
-
-        ref = FirebaseDatabase.getInstance().getReference().child("users").child(Objects.requireNonNull(auth.getCurrentUser()).getUid()).child("firstName");
-        ref.get().addOnCompleteListener(new OnCompleteListener<DataSnapshot>() {
+        bottomNavigationView.setOnNavigationItemSelectedListener(new BottomNavigationView.OnNavigationItemSelectedListener() {
             @Override
-            public void onComplete(@NonNull Task<DataSnapshot> task) {
-                if(task.isSuccessful()){
-                    h.setText("Hi, "+task.getResult().getValue(String.class));
+            public boolean onNavigationItemSelected(@NonNull MenuItem item) {
+                switch (item.getItemId()) {
+                    case R.id.Home:
+                        getSupportFragmentManager().beginTransaction().replace(R.id.Frame, home).commit();
+                        return true;
+                    case R.id.:
+                        getSupportFragmentManager().beginTransaction().replace(R.id.Frame, referral).commit();
+
+                        return true;
+                    case R.id.Wallet:
+                        getSupportFragmentManager().beginTransaction().replace(R.id.Frame, wallet).commit();
+
+                        return true;
+                    case R.id.Settings:
+                        getSupportFragmentManager().beginTransaction().replace(R.id.Frame, settings).commit();
+                        return true;
                 }
+                return false;
             }
         });
+
     }
 }

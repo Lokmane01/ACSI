@@ -52,7 +52,7 @@ public class Address {
 
     public void save(String id, String address, String city, String state, String zip){
         DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("users");
-        ref.child(id).child('Address').setValue(new Address(String address, String city, String state, String zip));
+        ref.child(id).child("Address").setValue(new Address(address, city, state, zip));
     }
 
 }
