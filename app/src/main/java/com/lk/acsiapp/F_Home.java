@@ -17,6 +17,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 
 
 public class F_Home extends Fragment {
@@ -26,6 +28,7 @@ public class F_Home extends Fragment {
     private CustomAdapter CustomAdapterCategories;
     private CustomAdapter CustomAdapterItems;
 
+    private TextView categoryNameM;
     ArrayList<mCategory> categories;
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,Bundle savedInstanceState) {
@@ -37,14 +40,22 @@ public class F_Home extends Fragment {
         recyclerViewItems = view.findViewById(R.id.recyclerViewItems);
         recyclerViewItems.setLayoutManager(new GridLayoutManager(Home.M, 2));
 
+        categoryNameM = view.findViewById(R.id.categoryNameM);
+
         mCategory.getAllCategories(new mCategory.GetCategories() {
             @Override
             public void getAll(ArrayList<mCategory> categories) {
                 F_Home.this.categories = categories;
+                Collections.sort(F_Home.this.categories, new Comparator<mCategory>() {
+                    @Override
+                    public int compare(mCategory o1, mCategory o2) {
+                        return o1.getPosition()-o2.getPosition();
+                    }
+                });
                 CustomAdapterCategories = new CustomAdapter();
                 recyclerViewCategories.setAdapter(CustomAdapterCategories);
 
-                CustomAdapterItems = new CustomAdapter(4);
+                CustomAdapterItems = new CustomAdapter(0);
                 recyclerViewItems.setAdapter(CustomAdapterItems);
             }
         });
@@ -54,6 +65,7 @@ public class F_Home extends Fragment {
     }
     public class CustomAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
+        private int selectedCategory = 0;
         private int ViewType = 0;
         private int CategoryId;
         public class ViewHolder extends RecyclerView.ViewHolder {
@@ -85,6 +97,7 @@ public class F_Home extends Fragment {
             private final ImageView itemImg;
             private final TextView itemName;
             private final TextView itemPrice;
+            private final TextView itemOrder;
 
             public ViewHolder1(View view) {
                 super(view);
@@ -92,6 +105,7 @@ public class F_Home extends Fragment {
                 itemImg = view.findViewById(R.id.itemImg);
                 itemName = view.findViewById(R.id.itemName);
                 itemPrice = view.findViewById(R.id.itemPrice);
+                itemOrder = view.findViewById(R.id.itemOrder);
             }
 
             public ImageView getItemAdd() {
@@ -108,6 +122,10 @@ public class F_Home extends Fragment {
 
             public TextView getItemPrice() {
                 return itemPrice;
+            }
+
+            public TextView getItemOrder() {
+                return itemOrder;
             }
         }
 
@@ -145,7 +163,9 @@ public class F_Home extends Fragment {
                     viewHolder.getCategoryCard().setOnClickListener(new View.OnClickListener() {
                         @Override
                         public void onClick(View v) {
-
+                            categoryNameM.setText(categories.get(Holder.getAdapterPosition()).getName()+" Medicines");
+                            CustomAdapterItems = new CustomAdapter(Holder.getAdapterPosition());
+                            recyclerViewItems.setAdapter(CustomAdapterItems);
                         }
                     });
                     break;
@@ -153,7 +173,8 @@ public class F_Home extends Fragment {
                     ViewHolder1 viewHolder1 = (ViewHolder1) Holder;
                     ArrayList<mItem> mItems = categories.get(CategoryId).getItems();
                     viewHolder1.getItemName().setText(mItems.get(Holder.getAdapterPosition()).getName());
-                    viewHolder1.getItemPrice().setText(mItems.get(Holder.getAdapterPosition()).getPrice());
+                    viewHolder1.getItemPrice().setText(mItems.get(Holder.getAdapterPosition()).getPrice()+" DZD");
+                    viewHolder1.getItemOrder().setText(mItems.get(Holder.getAdapterPosition()).getOrderNumber()+" sold");
 
                     mItem.getItemImg(mItems.get(Holder.getAdapterPosition()).getImgName(), new mItem.GetImage() {
                         @Override

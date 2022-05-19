@@ -23,15 +23,17 @@ public class mCategory {
     private String id;
     private String name;
     private String imgName;
+    private int position;
     private ArrayList<mItem> items;
 
     public mCategory() {
     }
 
-    public mCategory(String id, String name, String imgName) {
+    public mCategory(String id, String name, String imgName, int position) {
         this.id = id;
         this.name = name;
         this.imgName = imgName;
+        this.position = position;
     }
 
     public String getId() {
@@ -58,6 +60,14 @@ public class mCategory {
         this.imgName = imgName;
     }
 
+    public int getPosition() {
+        return position;
+    }
+
+    public void setPosition(int position) {
+        this.position = position;
+    }
+
     public ArrayList<mItem> getItems() {
         return items;
     }
@@ -77,7 +87,7 @@ public class mCategory {
             public void onComplete(@NonNull Task<DataSnapshot> task) {
                 if(task.isSuccessful())
                     for(DataSnapshot ds:task.getResult().getChildren()){
-                        mCategory m = new mCategory(ds.child("id").getValue(String.class), ds.child("name").getValue(String.class), ds.child("imgName").getValue(String.class));
+                        mCategory m = new mCategory(ds.child("id").getValue(String.class), ds.child("name").getValue(String.class), ds.child("imgName").getValue(String.class), ds.child("position").getValue(int.class));
                         if(ds.child("items").hasChildren()) mItem.getCategoryItems(m.getId(), new mItem.GetItems() {
                             @Override
                             public void getAll(ArrayList<mItem> items) {

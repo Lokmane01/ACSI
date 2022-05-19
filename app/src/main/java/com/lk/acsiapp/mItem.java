@@ -21,7 +21,7 @@ public class mItem {
     private String id;
     private String name;
     private String imgName;
-    private String price;
+    private float price;
     private int orderNumber;
     private int availableNumber;
 
@@ -52,11 +52,11 @@ public class mItem {
         this.imgName = imgName;
     }
 
-    public String getPrice() {
+    public float getPrice() {
         return price;
     }
 
-    public void setPrice(String price) {
+    public void setPrice(float price) {
         this.price = price;
     }
 
