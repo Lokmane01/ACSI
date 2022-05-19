@@ -155,12 +155,12 @@ public class F_Home extends Fragment {
                     viewHolder1.getItemName().setText(mItems.get(Holder.getAdapterPosition()).getName());
                     viewHolder1.getItemPrice().setText(mItems.get(Holder.getAdapterPosition()).getPrice());
 
-                    /*mItem.getItemImg(categories.get(Holder.getAdapterPosition()).getImgName(), new mItem.GetImage() {
+                    mItem.getItemImg(mItems.get(Holder.getAdapterPosition()).getImgName(), new mItem.GetImage() {
                         @Override
                         public void Image(Bitmap bitmap) {
                             viewHolder1.getItemImg().setImageBitmap(bitmap);
                         }
-                    });*/
+                    });
 
                     viewHolder1.getItemAdd().setOnClickListener(new View.OnClickListener() {
                         @Override

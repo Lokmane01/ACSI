@@ -22,14 +22,17 @@
             android:id="@+id/itemAdd"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:elevation="1dp"
             android:src="@drawable/ic_outline_add_shopping_cart"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             android:padding="3dp"/>
         <ImageView
             android:id="@+id/itemImg"
-            android:layout_width="148dp"
-            android:layout_height="192dp"
+            android:layout_width="96dp"
+            android:layout_height="148dp"
+            android:elevation="0dp"
+            android:layout_marginTop="16dp"
             android:scaleType="fitXY"
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintLeft_toLeftOf="parent"
@@ -64,7 +67,7 @@
                     android:textSize="14dp"
                     android:layout_marginBottom="8dp"/>
                 <TextView
-                    android:id="@+id/itemOrderNumber"
+                    android:id="@+id/itemOrder"
                     android:layout_width="0dp"
                     android:layout_weight="1"
                     android:layout_height="wrap_content"
