@@ -5,6 +5,7 @@ import android.os.Bundle;
 
 import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -21,7 +22,9 @@ import java.util.ArrayList;
 public class F_Home extends Fragment {
 
     private RecyclerView recyclerViewCategories;
-    private CustomAdapterCategories customAdapterCategories;
+    private RecyclerView recyclerViewItems;
+    private CustomAdapter CustomAdapterCategories;
+    private CustomAdapter CustomAdapterItems;
 
     ArrayList<mCategory> categories;
     @Override
@@ -31,20 +34,28 @@ public class F_Home extends Fragment {
         recyclerViewCategories = view.findViewById(R.id.recyclerViewCategories);
         recyclerViewCategories.setLayoutManager(new LinearLayoutManager(getActivity(), LinearLayoutManager.HORIZONTAL, false));
 
+        recyclerViewItems = view.findViewById(R.id.recyclerViewItems);
+        recyclerViewItems.setLayoutManager(new GridLayoutManager(Home.M, 2));
+
         mCategory.getAllCategories(new mCategory.GetCategories() {
             @Override
             public void getAll(ArrayList<mCategory> categories) {
                 F_Home.this.categories = categories;
-                customAdapterCategories = new CustomAdapterCategories();
-                recyclerViewCategories.setAdapter(customAdapterCategories);
+                CustomAdapterCategories = new CustomAdapter();
+                recyclerViewCategories.setAdapter(CustomAdapterCategories);
+
+                CustomAdapterItems = new CustomAdapter(4);
+                recyclerViewItems.setAdapter(CustomAdapterItems);
             }
         });
 
 
         return view;
     }
-    public class CustomAdapterCategories extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+    public class CustomAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
+        private int ViewType = 0;
+        private int CategoryId;
         public class ViewHolder extends RecyclerView.ViewHolder {
             private final androidx.cardview.widget.CardView categoryCard;
             private final ImageView categoryImg;
@@ -69,37 +80,105 @@ public class F_Home extends Fragment {
                 return categoryName;
             }
         }
+        public class ViewHolder1 extends RecyclerView.ViewHolder {
+            private final ImageView itemAdd;
+            private final ImageView itemImg;
+            private final TextView itemName;
+            private final TextView itemPrice;
 
-        public CustomAdapterCategories() {
+            public ViewHolder1(View view) {
+                super(view);
+                itemAdd = view.findViewById(R.id.itemAdd);
+                itemImg = view.findViewById(R.id.itemImg);
+                itemName = view.findViewById(R.id.itemName);
+                itemPrice = view.findViewById(R.id.itemPrice);
+            }
 
+            public ImageView getItemAdd() {
+                return itemAdd;
+            }
+
+            public ImageView getItemImg() {
+                return itemImg;
+            }
+
+            public TextView getItemName() {
+                return itemName;
+            }
+
+            public TextView getItemPrice() {
+                return itemPrice;
+            }
+        }
+
+        public CustomAdapter() {
+            ViewType = 0;
+        }
+        public CustomAdapter(int categoryId) {
+            ViewType = 1;
+            CategoryId = categoryId;
         }
 
         @Override
         public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
-            return new CustomAdapterCategories.ViewHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.view_medicine_category, parent, false));
+            switch (ViewType){
+                default:
+                    return new CustomAdapter.ViewHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.view_medicine_category, parent, false));
+                case 1:
+                    return new CustomAdapter.ViewHolder1(LayoutInflater.from(parent.getContext()).inflate(R.layout.view_medicine_item, parent, false));
+            }
         }
         @Override
         public void onBindViewHolder(RecyclerView.ViewHolder Holder,final int position) {
-            ViewHolder viewHolder = (ViewHolder) Holder;
-            viewHolder.getCategoryName().setText(categories.get(Holder.getAdapterPosition()).getName());
+            switch (ViewType){
+                case 0:
+                    ViewHolder viewHolder = (ViewHolder) Holder;
+                    viewHolder.getCategoryName().setText(categories.get(Holder.getAdapterPosition()).getName());
 
-            mCategory.getCategoryImg(categories.get(Holder.getAdapterPosition()).getImgName(), new mCategory.GetImage() {
+                    mCategory.getCategoryImg(categories.get(Holder.getAdapterPosition()).getImgName(), new mCategory.GetImage() {
                         @Override
                         public void Image(Bitmap bitmap) {
                             viewHolder.getCategoryImg().setImageBitmap(bitmap);
                         }
                     });
 
-            viewHolder.getCategoryCard().setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
+                    viewHolder.getCategoryCard().setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
 
-                }
-            });
+                        }
+                    });
+                    break;
+                case 1:
+                    ViewHolder1 viewHolder1 = (ViewHolder1) Holder;
+                    ArrayList<mItem> mItems = categories.get(CategoryId).getItems();
+                    viewHolder1.getItemName().setText(mItems.get(Holder.getAdapterPosition()).getName());
+                    viewHolder1.getItemPrice().setText(mItems.get(Holder.getAdapterPosition()).getPrice());
+
+                    /*mItem.getItemImg(categories.get(Holder.getAdapterPosition()).getImgName(), new mItem.GetImage() {
+                        @Override
+                        public void Image(Bitmap bitmap) {
+                            viewHolder1.getItemImg().setImageBitmap(bitmap);
+                        }
+                    });*/
+
+                    viewHolder1.getItemAdd().setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+
+                        }
+                    });
+                    break;
+            }
         }
         @Override
         public int getItemCount() {
-            return categories.size();
+            switch (ViewType){
+                default:
+                    return categories.size();
+                case 1:
+                    return categories.get(CategoryId).getItems().size();
+            }
         }
     }
 

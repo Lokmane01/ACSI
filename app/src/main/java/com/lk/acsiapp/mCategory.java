@@ -23,10 +23,13 @@ public class mCategory {
     private String id;
     private String name;
     private String imgName;
+    private ArrayList<mItem> items;
 
     public mCategory() {
     }
-    public mCategory(String name, String imgName) {
+
+    public mCategory(String id, String name, String imgName) {
+        this.id = id;
         this.name = name;
         this.imgName = imgName;
     }
@@ -55,6 +58,14 @@ public class mCategory {
         this.imgName = imgName;
     }
 
+    public ArrayList<mItem> getItems() {
+        return items;
+    }
+
+    public void setItems(ArrayList<mItem> items) {
+        this.items = items;
+    }
+
     interface GetCategories{
         void getAll(ArrayList<mCategory> categories);
     }
@@ -66,9 +77,22 @@ public class mCategory {
             public void onComplete(@NonNull Task<DataSnapshot> task) {
                 if(task.isSuccessful())
                     for(DataSnapshot ds:task.getResult().getChildren()){
-                        mCategories.add(ds.getValue(mCategory.class));
+                        mCategory m = new mCategory(ds.child("id").getValue(String.class), ds.child("name").getValue(String.class), ds.child("imgName").getValue(String.class));
+                        if(ds.child("items").hasChildren()) mItem.getCategoryItems(m.getId(), new mItem.GetItems() {
+                            @Override
+                            public void getAll(ArrayList<mItem> items) {
+                                m.setItems(items);
+                                mCategories.add(m);
+                                if(mCategories.size()==task.getResult().getChildrenCount())
+                                    getCategories.getAll(mCategories);
+                            }
+                        });
+                        else{
+                            ArrayList<mItem> items = new ArrayList<mItem>();
+                            mCategories.add(m);
+                            m.setItems(items);
+                        }
                     }
-                getCategories.getAll(mCategories);
             }
         });
 
