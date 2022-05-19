@@ -3,6 +3,7 @@ package com.lk.acsiapp;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.MenuItem;
@@ -23,47 +24,30 @@ import java.util.Objects;
 public class Home extends AppCompatActivity {
     static String clientId;
 
-    Button signOut;
     FirebaseAuth auth;
     DatabaseReference ref;
 
+    public static Context M;
     private static com.google.android.material.bottomnavigation.BottomNavigationView bottomNavigationView;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
-        signOut = findViewById(R.id.signOut);
 
+        M=this;
         bottomNavigationView=findViewById(R.id.bottomNavigationView);
 
         auth = FirebaseAuth.getInstance();
 
-        signOut.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                auth.signOut();
-                startActivity(new Intent(Home.this, MainActivity.class));
-                finish();
-            }
-        });
+
+        getSupportFragmentManager().beginTransaction().replace(R.id.Frame, new F_Home()).commit();
 
         bottomNavigationView.setOnNavigationItemSelectedListener(new BottomNavigationView.OnNavigationItemSelectedListener() {
             @Override
             public boolean onNavigationItemSelected(@NonNull MenuItem item) {
                 switch (item.getItemId()) {
                     case R.id.Home:
-                        getSupportFragmentManager().beginTransaction().replace(R.id.Frame, home).commit();
-                        return true;
-                    case R.id.:
-                        getSupportFragmentManager().beginTransaction().replace(R.id.Frame, referral).commit();
-
-                        return true;
-                    case R.id.Wallet:
-                        getSupportFragmentManager().beginTransaction().replace(R.id.Frame, wallet).commit();
-
-                        return true;
-                    case R.id.Settings:
-                        getSupportFragmentManager().beginTransaction().replace(R.id.Frame, settings).commit();
+                        getSupportFragmentManager().beginTransaction().replace(R.id.Frame, new F_Home()).commit();
                         return true;
                 }
                 return false;

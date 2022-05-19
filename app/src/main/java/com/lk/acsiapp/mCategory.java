@@ -24,6 +24,8 @@ public class mCategory {
     private String name;
     private String imgName;
 
+    public mCategory() {
+    }
     public mCategory(String name, String imgName) {
         this.name = name;
         this.imgName = imgName;

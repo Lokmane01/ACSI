@@ -1,8 +1,6 @@
 package com.lk.acsiapp;
 
-import android.content.Intent;
 import android.graphics.Bitmap;
-import android.net.Uri;
 import android.os.Bundle;
 
 import androidx.cardview.widget.CardView;
@@ -15,6 +13,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import java.util.ArrayList;
 
@@ -30,7 +29,7 @@ public class F_Home extends Fragment {
         View view = inflater.inflate(R.layout.fragment_f_home, container, false);
 
         recyclerViewCategories = view.findViewById(R.id.recyclerViewCategories);
-        recyclerViewCategories.setLayoutManager(new LinearLayoutManager(getActivity()));
+        recyclerViewCategories.setLayoutManager(new LinearLayoutManager(getActivity(), LinearLayoutManager.HORIZONTAL, false));
 
         mCategory.getAllCategories(new mCategory.GetCategories() {
             @Override
@@ -71,7 +70,7 @@ public class F_Home extends Fragment {
             }
         }
 
-        public CustomAdapter() {
+        public CustomAdapterCategories() {
 
         }
 
@@ -89,14 +88,14 @@ public class F_Home extends Fragment {
                         public void Image(Bitmap bitmap) {
                             viewHolder.getCategoryImg().setImageBitmap(bitmap);
                         }
-                    }
-
-                    viewHolder.getCategoryCard().setOnClickListener(new View.OnClickListener() {
-                        @Override
-                        public void onClick(View v) {
-
-                        }
                     });
+
+            viewHolder.getCategoryCard().setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+
+                }
+            });
         }
         @Override
         public int getItemCount() {
