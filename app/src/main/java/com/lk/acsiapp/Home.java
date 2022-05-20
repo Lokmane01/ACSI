@@ -49,6 +49,9 @@ public class Home extends AppCompatActivity {
                     case R.id.Home:
                         getSupportFragmentManager().beginTransaction().replace(R.id.Frame, new F_Home()).commit();
                         return true;
+                    case R.id.Cart:
+                        getSupportFragmentManager().beginTransaction().replace(R.id.Frame, new F_Cart()).commit();
+                        return true;
                 }
                 return false;
             }

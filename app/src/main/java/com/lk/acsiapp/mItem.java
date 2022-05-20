@@ -16,6 +16,7 @@ import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 public class mItem {
     private String id;
@@ -92,7 +93,44 @@ public class mItem {
                 getItems.getAll(mItems);
             }
         });
+    }
 
+    public static void getCartItems(String userId, mItem.GetItems getItems){
+        HashMap<String, ArrayList<String>> cart = new HashMap<String, ArrayList<String>>();
+        DatabaseReference refO = FirebaseDatabase.getInstance().getReference().child("users").child(userId).child("cart");
+        refO.get().addOnCompleteListener(new OnCompleteListener<DataSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DataSnapshot> task) {
+                if(task.isSuccessful())
+                    if(task.getResult().getValue(String.class)!=null){
+                        String s = task.getResult().getValue(String.class);
+                        String[] os = s.split(",");
+                        for (String o:os) {
+                            if(cart.get(o.split("-")[0])==null){
+                                ArrayList<String> i = new ArrayList<String>();
+                                i.add(o.split("-")[1]);
+                                cart.put(o.split("-")[0],i);
+                            }else cart.get(o.split("-")[0]).add(o.split("-")[1]);
+                        }
+                        ArrayList<mItem> cItems = new ArrayList<mItem>();
+                        for (String k:cart.keySet()) {
+                            DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("mCategories").child(k).child("items");
+                            ref.get().addOnCompleteListener(new OnCompleteListener<DataSnapshot>() {
+                                @Override
+                                public void onComplete(@NonNull Task<DataSnapshot> task) {
+                                    if(task.isSuccessful())
+                                        for(DataSnapshot ds:task.getResult().getChildren()){
+                                            mItem item = ds.getValue(mItem.class);
+                                            if(cart.get(k).contains(item.getId()))
+                                                cItems.add(item);
+                                        }
+                                    getItems.getAll(cItems);
+                                }
+                            });
+                        }
+                    }
+            }
+        });
     }
 
     interface GetImage{
