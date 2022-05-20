@@ -9,6 +9,9 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.util.DisplayMetrics;
+import android.util.Log;
+import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -143,7 +146,18 @@ public class F_Home extends Fragment {
                 default:
                     return new CustomAdapter.ViewHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.view_medicine_category, parent, false));
                 case 1:
-                    return new CustomAdapter.ViewHolder1(LayoutInflater.from(parent.getContext()).inflate(R.layout.view_medicine_item, parent, false));
+                    View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.view_medicine_item, parent, false);
+                    RecyclerView.LayoutParams params = (RecyclerView.LayoutParams) view.getLayoutParams();
+                    DisplayMetrics dM = Home.M.getResources().getDisplayMetrics();
+                    float px = TypedValue.applyDimension(
+                            TypedValue.COMPLEX_UNIT_DIP,
+                            16,
+                            dM);
+                    params.width = (int)(dM.widthPixels/2-px);
+                    Log.d("lok01lk", "params.width: "+params.width);
+                    Log.d("lok01lk", "px: "+px);
+                    view.setLayoutParams(params);
+                    return new CustomAdapter.ViewHolder1(view);
             }
         }
         @Override
