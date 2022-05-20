@@ -23,7 +23,7 @@ public class F_Cart extends Fragment {
     private RecyclerView recyclerViewCartItems;
     private CustomAdapter CustomAdapterCartItems;
 
-    ArrayList<mItem> items;
+    ArrayList<Order> items;
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_f_cart, container, false);
@@ -31,9 +31,9 @@ public class F_Cart extends Fragment {
         recyclerViewCartItems = view.findViewById(R.id.recyclerViewCartItems);
         recyclerViewCartItems.setLayoutManager(new LinearLayoutManager(getActivity()));
 
-        mItem.getCartItems(FirebaseAuth.getInstance().getUid(), new mItem.GetItems() {
+        mItem.getCartItems(FirebaseAuth.getInstance().getUid(), new mItem.GetcItems() {
             @Override
-            public void getAll(ArrayList<mItem> items) {
+            public void getAll(ArrayList<Order> items) {
                 F_Cart.this.items = items;
                 CustomAdapterCartItems = new CustomAdapter();
                 recyclerViewCartItems.setAdapter(CustomAdapterCartItems);
@@ -103,6 +103,23 @@ public class F_Cart extends Fragment {
                 @Override
                 public void Image(Bitmap bitmap) {
                     viewHolder.getcItemImg().setImageBitmap(bitmap);
+                }
+            });
+
+            viewHolder.getcItemQuantityAdd().setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    items.get(Holder.getAdapterPosition()).setQuantity(items.get(Holder.getAdapterPosition()).getQuantity()+1);
+                    viewHolder.getcItemQuantity().setText(""+items.get(Holder.getAdapterPosition()).getQuantity());
+                }
+            });
+            viewHolder.getcItemQuantityRemove().setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    if(items.get(Holder.getAdapterPosition()).getQuantity()>0) {
+                        items.get(Holder.getAdapterPosition()).setQuantity(items.get(Holder.getAdapterPosition()).getQuantity() - 1);
+                        viewHolder.getcItemQuantity().setText("" + items.get(Holder.getAdapterPosition()).getQuantity());
+                    }
                 }
             });
         }

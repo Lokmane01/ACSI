@@ -94,8 +94,10 @@ public class mItem {
             }
         });
     }
-
-    public static void getCartItems(String userId, mItem.GetItems getItems){
+    interface GetcItems{
+        void getAll(ArrayList<Order> items);
+    }
+    public static void getCartItems(String userId, mItem.GetcItems getcItems){
         HashMap<String, ArrayList<String>> cart = new HashMap<String, ArrayList<String>>();
         DatabaseReference refO = FirebaseDatabase.getInstance().getReference().child("users").child(userId).child("cart");
         refO.get().addOnCompleteListener(new OnCompleteListener<DataSnapshot>() {
@@ -112,7 +114,7 @@ public class mItem {
                                 cart.put(o.split("-")[0],i);
                             }else cart.get(o.split("-")[0]).add(o.split("-")[1]);
                         }
-                        ArrayList<mItem> cItems = new ArrayList<mItem>();
+                        ArrayList<Order> cItems = new ArrayList<Order>();
                         for (String k:cart.keySet()) {
                             DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("mCategories").child(k).child("items");
                             ref.get().addOnCompleteListener(new OnCompleteListener<DataSnapshot>() {
@@ -122,9 +124,9 @@ public class mItem {
                                         for(DataSnapshot ds:task.getResult().getChildren()){
                                             mItem item = ds.getValue(mItem.class);
                                             if(cart.get(k).contains(item.getId()))
-                                                cItems.add(item);
+                                                cItems.add(new Order(item.getName(), item.getImgName(), item.getPrice(), 0));
                                         }
-                                    getItems.getAll(cItems);
+                                    getcItems.getAll(cItems);
                                 }
                             });
                         }
