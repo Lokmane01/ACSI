@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -23,10 +24,16 @@ public class F_Cart extends Fragment {
     private RecyclerView recyclerViewCartItems;
     private CustomAdapter CustomAdapterCartItems;
 
+    private Button BTNOrder;
+    private TextView Total;
+
     ArrayList<Order> items;
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_f_cart, container, false);
+
+        BTNOrder = view.findViewById(R.id.BTNOrder);
+        Total = view.findViewById(R.id.Total);
 
         recyclerViewCartItems = view.findViewById(R.id.recyclerViewCartItems);
         recyclerViewCartItems.setLayoutManager(new LinearLayoutManager(getActivity()));
@@ -41,6 +48,13 @@ public class F_Cart extends Fragment {
         });
 
         return view;
+    }
+    private float sum(){
+        float s = 0;
+        for (Order o:items) {
+            s+=o.getPrice()*o.getQuantity();
+        }
+        return s;
     }
     public class CustomAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
@@ -111,6 +125,7 @@ public class F_Cart extends Fragment {
                 public void onClick(View view) {
                     items.get(Holder.getAdapterPosition()).setQuantity(items.get(Holder.getAdapterPosition()).getQuantity()+1);
                     viewHolder.getcItemQuantity().setText(""+items.get(Holder.getAdapterPosition()).getQuantity());
+                    Total.setText("DZD "+sum());
                 }
             });
             viewHolder.getcItemQuantityRemove().setOnClickListener(new View.OnClickListener() {
@@ -119,6 +134,7 @@ public class F_Cart extends Fragment {
                     if(items.get(Holder.getAdapterPosition()).getQuantity()>0) {
                         items.get(Holder.getAdapterPosition()).setQuantity(items.get(Holder.getAdapterPosition()).getQuantity() - 1);
                         viewHolder.getcItemQuantity().setText("" + items.get(Holder.getAdapterPosition()).getQuantity());
+                        Total.setText("DZD "+sum());
                     }
                 }
             });
