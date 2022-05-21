@@ -11,6 +11,8 @@ import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
+import android.widget.FrameLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -32,6 +34,8 @@ public class Home extends AppCompatActivity {
     public static Context M;
     public static Home home;
     private static com.google.android.material.bottomnavigation.BottomNavigationView bottomNavigationView;
+    public ProgressBar progressBar;
+    public FrameLayout Frame;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -40,6 +44,9 @@ public class Home extends AppCompatActivity {
         M=this;
         home=Home.this;
         bottomNavigationView=findViewById(R.id.bottomNavigationView);
+
+        progressBar=findViewById(R.id.progressBar);
+        Frame=findViewById(R.id.Frame);
 
         auth = FirebaseAuth.getInstance();
 
@@ -64,6 +71,15 @@ public class Home extends AppCompatActivity {
             }
         });
 
+    }
+    public void show(Boolean b){
+        if(b){
+            Frame.setVisibility(View.VISIBLE);
+            progressBar.setVisibility(View.INVISIBLE);
+        }else{
+            Frame.setVisibility(View.INVISIBLE);
+            progressBar.setVisibility(View.VISIBLE);
+        }
     }
     public void goTo(Fragment fragment){
         getSupportFragmentManager().beginTransaction().replace(R.id.Frame, fragment).commit();

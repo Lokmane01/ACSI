@@ -33,6 +33,7 @@ public class F_Account extends Fragment {
         aOrders = view.findViewById(R.id.aOrders);
         logOut = view.findViewById(R.id.logOut);
 
+        Home.home.show(true);
         Client.getProfile(FirebaseAuth.getInstance().getUid(), new Client.GetP() {
             @Override
             public void get(Client client) {

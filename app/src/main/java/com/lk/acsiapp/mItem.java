@@ -99,28 +99,30 @@ public class mItem {
 
 
     interface GetcItems{
-        void getAll(ArrayList<Order> items);
+        void getAll(ArrayList<Order> items,HashMap<String, ArrayList<String>> cart);
     }
     public static void getCartItems(String userId, GetcItems getcItems){
         Cart.getCart(userId, new Cart.GetCart() {
             @Override
             public void getAll(HashMap<String, ArrayList<String>> cart) {
                 ArrayList<Order> cItems = new ArrayList<Order>();
-                for (String k:cart.keySet()) {
-                    DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("mCategories").child(k).child("items");
-                    ref.get().addOnCompleteListener(new OnCompleteListener<DataSnapshot>() {
-                        @Override
-                        public void onComplete(@NonNull Task<DataSnapshot> task) {
-                            if(task.isSuccessful())
-                                for(DataSnapshot ds:task.getResult().getChildren()){
-                                    mItem item = ds.getValue(mItem.class);
-                                    if(cart.get(k).contains(item.getId()))
-                                        cItems.add(new Order(item.getName(), item.getImgName(), item.getPrice(), 0));
-                                }
-                            getcItems.getAll(cItems);
-                        }
-                    });
-                }
+                if(cart.isEmpty()) getcItems.getAll(cItems,cart);
+                else
+                    for (String k:cart.keySet()) {
+                        DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("mCategories").child(k).child("items");
+                        ref.get().addOnCompleteListener(new OnCompleteListener<DataSnapshot>() {
+                            @Override
+                            public void onComplete(@NonNull Task<DataSnapshot> task) {
+                                if(task.isSuccessful())
+                                    for(DataSnapshot ds:task.getResult().getChildren()){
+                                        mItem item = ds.getValue(mItem.class);
+                                        if(cart.get(k).contains(item.getId()))
+                                            cItems.add(new Order(k ,item.getId(), item.getName(), item.getImgName(), item.getPrice(), 0));
+                                    }
+                                getcItems.getAll(cItems,cart);
+                            }
+                        });
+                    }
             }
         });
     }

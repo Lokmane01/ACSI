@@ -14,6 +14,8 @@ import java.util.ArrayList;
 
 public class Order {
     private String id;
+    private String cId;
+    private String iId;
     private String name;
     private String imgName;
     private float price;
@@ -23,7 +25,9 @@ public class Order {
     public Order() {
     }
 
-    public Order(String name, String imgName, float price, int quantity) {
+    public Order(String cId, String iId, String name, String imgName, float price, int quantity) {
+        this.cId = cId;
+        this.iId = iId;
         this.name = name;
         this.imgName = imgName;
         this.price = price;
@@ -36,6 +40,22 @@ public class Order {
 
     public void setId(String id) {
         this.id = id;
+    }
+
+    public String getiId() {
+        return iId;
+    }
+
+    public void setiId(String iId) {
+        this.iId = iId;
+    }
+
+    public String getcId() {
+        return cId;
+    }
+
+    public void setcId(String cId) {
+        this.cId = cId;
     }
 
     public String getName() {
@@ -103,7 +123,13 @@ public class Order {
         for (Order order:orders) {
             String key = ref.push().getKey();
             order.setId(key);
-            ref.child(key).setValue(order);
+            ref.child(key).setValue(order).addOnCompleteListener(new OnCompleteListener<Void>() {
+                @Override
+                public void onComplete(@NonNull Task<Void> task) {
+                    if(task.isSuccessful() && orders.size()-1==orders.indexOf(order))
+                        status.getStatus(true);
+                }
+            });
         }
     }
 }

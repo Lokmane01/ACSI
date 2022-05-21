@@ -14,23 +14,33 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import com.google.firebase.auth.FirebaseAuth;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 public class F_Cart extends Fragment {
     private RecyclerView recyclerViewCartItems;
     private CustomAdapter CustomAdapterCartItems;
 
+    private LinearLayout cEmpty;
+    private ScrollView cartSV;
+
     private Button BTNOrder;
     private TextView Total;
 
     ArrayList<Order> items;
+    HashMap<String, ArrayList<String>> cart;
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_f_cart, container, false);
+
+        cEmpty = view.findViewById(R.id.cEmpty);
+        cartSV = view.findViewById(R.id.cartSV);
 
         BTNOrder = view.findViewById(R.id.BTNOrder);
         Total = view.findViewById(R.id.Total);
@@ -38,10 +48,14 @@ public class F_Cart extends Fragment {
         recyclerViewCartItems = view.findViewById(R.id.recyclerViewCartItems);
         recyclerViewCartItems.setLayoutManager(new LinearLayoutManager(getActivity()));
 
+        Home.home.show(false);
         mItem.getCartItems(FirebaseAuth.getInstance().getUid(), new mItem.GetcItems() {
             @Override
-            public void getAll(ArrayList<Order> items) {
+            public void getAll(ArrayList<Order> items,HashMap<String, ArrayList<String>> cart) {
                 F_Cart.this.items = items;
+                F_Cart.this.cart = cart;
+                Home.home.show(true);
+                up();
                 CustomAdapterCartItems = new CustomAdapter();
                 recyclerViewCartItems.setAdapter(CustomAdapterCartItems);
             }
@@ -50,14 +64,19 @@ public class F_Cart extends Fragment {
         BTNOrder.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
+                Home.home.show(false);
                 for (Order o:items) {
                     o.setTimeStamp(System.currentTimeMillis()/1000);
                 }
                 Order.addOrders(FirebaseAuth.getInstance().getUid(), items, new Order.Status() {
                     @Override
                     public void getStatus(boolean status) {
-
+                        if(status) {
+                            Cart.emptyCart(FirebaseAuth.getInstance().getUid());
+                            cart.clear();
+                            items.clear();
+                            Home.home.goTo(new F_Orders());
+                        }
                     }
                 });
             }
@@ -72,6 +91,15 @@ public class F_Cart extends Fragment {
         }
         return s;
     }
+    private void up(){
+        if(items.size()==0){
+            cEmpty.setVisibility(View.VISIBLE);
+            cartSV.setVisibility(View.INVISIBLE);
+        }else{
+            cEmpty.setVisibility(View.INVISIBLE);
+            cartSV.setVisibility(View.VISIBLE);
+        }
+    }
     public class CustomAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
         public class ViewHolder extends RecyclerView.ViewHolder {
@@ -81,6 +109,7 @@ public class F_Cart extends Fragment {
             private final TextView cItemQuantity;
             private final ImageButton cItemQuantityRemove;
             private final ImageButton cItemQuantityAdd;
+            private final LinearLayout cItemRemove;
 
             public ViewHolder(View view) {
                 super(view);
@@ -90,6 +119,7 @@ public class F_Cart extends Fragment {
                 cItemQuantity = view.findViewById(R.id.cItemQuantity);
                 cItemQuantityRemove = view.findViewById(R.id.cItemQuantityRemove);
                 cItemQuantityAdd = view.findViewById(R.id.cItemQuantityAdd);
+                cItemRemove = view.findViewById(R.id.cItemRemove);
             }
 
             public ImageView getcItemImg() {
@@ -114,6 +144,10 @@ public class F_Cart extends Fragment {
 
             public ImageButton getcItemQuantityAdd() {
                 return cItemQuantityAdd;
+            }
+
+            public LinearLayout getcItemRemove() {
+                return cItemRemove;
             }
         }
         public CustomAdapter() {
@@ -152,6 +186,17 @@ public class F_Cart extends Fragment {
                         viewHolder.getcItemQuantity().setText("" + items.get(Holder.getAdapterPosition()).getQuantity());
                         Total.setText("DZD "+sum());
                     }
+                }
+            });
+
+            viewHolder.getcItemRemove().setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    Cart.removeFromCart(FirebaseAuth.getInstance().getUid(), items.get(Holder.getAdapterPosition()).getcId() , items.get(Holder.getAdapterPosition()).getiId(), cart);
+                    items.remove(Holder.getAdapterPosition());
+                    notifyItemRemoved(Holder.getAdapterPosition());
+                    notifyItemRangeChanged(Holder.getAdapterPosition(), items.size());
+                    up();
                 }
             });
         }

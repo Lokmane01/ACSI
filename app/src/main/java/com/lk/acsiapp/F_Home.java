@@ -51,6 +51,7 @@ public class F_Home extends Fragment {
 
         categoryNameM = view.findViewById(R.id.categoryNameM);
 
+        Home.home.show(false);
         Cart.getCart(FirebaseAuth.getInstance().getUid(), new Cart.GetCart() {
             @Override
             public void getAll(HashMap<String, ArrayList<String>> cart) {
@@ -58,6 +59,7 @@ public class F_Home extends Fragment {
                 mCategory.getAllCategories(new mCategory.GetCategories() {
                     @Override
                     public void getAll(ArrayList<mCategory> categories) {
+                        Home.home.show(true);
                         F_Home.this.categories = categories;
                         Collections.sort(F_Home.this.categories, new Comparator<mCategory>() {
                             @Override

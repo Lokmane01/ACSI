@@ -54,6 +54,11 @@ public class Cart {
             }
         });
     }
+    public static void emptyCart(String userId){
+        String s="";
+        DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("users").child(userId).child("cart");
+        ref.setValue(s);
+    }
     public static void addToCart(String userId ,String cId, String iId, HashMap<String, ArrayList<String>> cart){
         if(cart.get(cId)!=null) {
             if (!cart.get(cId).contains(iId)) cart.get(cId).add(iId);

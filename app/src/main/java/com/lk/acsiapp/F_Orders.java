@@ -32,12 +32,14 @@ public class F_Orders extends Fragment {
         View view = inflater.inflate(R.layout.fragment_f_orders, container, false);
 
         recyclerViewOrdersItems = view.findViewById(R.id.recyclerViewOrdersItems);
-        recyclerViewOrdersItems.setLayoutManager(new LinearLayoutManager(getActivity()));
+        recyclerViewOrdersItems.setLayoutManager(new LinearLayoutManager(getActivity(),RecyclerView.VERTICAL,true));
 
+        Home.home.show(false);
         Order.getOrders(FirebaseAuth.getInstance().getUid(), new Order.GetOrders() {
             @Override
             public void getAll(ArrayList<Order> orders) {
                 items = orders;
+                Home.home.show(true);
                 CustomAdapterOrdersItems = new CustomAdapter();
                 recyclerViewOrdersItems.setAdapter(CustomAdapterOrdersItems);
             }
