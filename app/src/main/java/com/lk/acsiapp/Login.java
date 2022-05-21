@@ -69,7 +69,7 @@ public class Login {
                     @Override
                     public void onComplete(@NonNull Task<AuthResult> task) {
                         if(task.isSuccessful()){
-                            ref.child(Objects.requireNonNull(auth.getCurrentUser()).getUid()).setValue(client);
+                            ref.child(Objects.requireNonNull(auth.getCurrentUser()).getUid()).child("profile").setValue(client);
                             status.isSuccessful(true);
                         }
                         else

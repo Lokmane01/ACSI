@@ -1,0 +1,46 @@
+package com.lk.acsiapp;
+
+import android.graphics.Bitmap;
+import android.os.Bundle;
+
+import androidx.fragment.app.Fragment;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import com.google.firebase.auth.FirebaseAuth;
+
+public class F_Account extends Fragment {
+    private ImageView aImg;
+    private TextView aFullName;
+    private TextView aPhoneNumber;
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,Bundle savedInstanceState) {
+        View view = inflater.inflate(R.layout.fragment_f_account, container, false);
+
+        aImg = view.findViewById(R.id.aImg);
+        aFullName = view.findViewById(R.id.aFullName);
+        aPhoneNumber = view.findViewById(R.id.aPhoneNumber);
+
+        Client.getProfile(FirebaseAuth.getInstance().getUid(), new Client.GetP() {
+            @Override
+            public void get(Client client) {
+                aFullName.setText(client.getFirstName()+" "+client.getLastName());
+                aPhoneNumber.setText(client.getPhoneNumber());
+
+                Client.getItemImg(client.getImgName(), new Client.GetImage() {
+                    @Override
+                    public void Image(Bitmap bitmap) {
+                        aImg.setImageBitmap(bitmap);
+                    }
+                });
+            }
+        });
+
+        return view;
+    }
+}

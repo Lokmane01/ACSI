@@ -49,8 +49,8 @@ public class Cart {
                                 } else cart.get(o.split("-")[0]).add(o.split("-")[1]);
                             }
                         }
-                        getCart.getAll(cart);
                     }
+                getCart.getAll(cart);
             }
         });
     }

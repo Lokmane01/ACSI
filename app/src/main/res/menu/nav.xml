@@ -9,7 +9,7 @@
         android:title="Cart"
         android:icon="@drawable/ic_outline_shopping_cart"/>
 
-    <item android:id="@+id/Settings"
-        android:title="Settings"
-        android:icon="@drawable/ic_outline_settings"/>
+    <item android:id="@+id/Account"
+        android:title="Account"
+        android:icon="@drawable/ic_outline_account"/>
 </menu>
