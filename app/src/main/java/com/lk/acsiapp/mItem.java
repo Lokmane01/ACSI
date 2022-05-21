@@ -2,6 +2,7 @@ package com.lk.acsiapp;
 
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.util.Log;
 
 import androidx.annotation.NonNull;
 
@@ -94,10 +95,12 @@ public class mItem {
             }
         });
     }
-    interface GetcItems{
-        void getAll(ArrayList<Order> items);
+
+
+    interface Getc{
+        void getAll(HashMap<String, ArrayList<String>> cart);
     }
-    public static void getCartItems(String userId, mItem.GetcItems getcItems){
+    public static void getCart(String userId, Getc getc){
         HashMap<String, ArrayList<String>> cart = new HashMap<String, ArrayList<String>>();
         DatabaseReference refO = FirebaseDatabase.getInstance().getReference().child("users").child(userId).child("cart");
         refO.get().addOnCompleteListener(new OnCompleteListener<DataSnapshot>() {
@@ -106,31 +109,79 @@ public class mItem {
                 if(task.isSuccessful())
                     if(task.getResult().getValue(String.class)!=null){
                         String s = task.getResult().getValue(String.class);
-                        String[] os = s.split(",");
-                        for (String o:os) {
-                            if(cart.get(o.split("-")[0])==null){
-                                ArrayList<String> i = new ArrayList<String>();
-                                i.add(o.split("-")[1]);
-                                cart.put(o.split("-")[0],i);
-                            }else cart.get(o.split("-")[0]).add(o.split("-")[1]);
+                        if(!s.equals("")) {
+                            String[] os = s.split(",");
+                            for (String o : os) {
+                                if (cart.get(o.split("-")[0]) == null) {
+                                    ArrayList<String> i = new ArrayList<String>();
+                                    i.add(o.split("-")[1]);
+                                    cart.put(o.split("-")[0], i);
+                                } else cart.get(o.split("-")[0]).add(o.split("-")[1]);
+                            }
                         }
-                        ArrayList<Order> cItems = new ArrayList<Order>();
-                        for (String k:cart.keySet()) {
-                            DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("mCategories").child(k).child("items");
-                            ref.get().addOnCompleteListener(new OnCompleteListener<DataSnapshot>() {
-                                @Override
-                                public void onComplete(@NonNull Task<DataSnapshot> task) {
-                                    if(task.isSuccessful())
-                                        for(DataSnapshot ds:task.getResult().getChildren()){
-                                            mItem item = ds.getValue(mItem.class);
-                                            if(cart.get(k).contains(item.getId()))
-                                                cItems.add(new Order(item.getName(), item.getImgName(), item.getPrice(), 0));
-                                        }
-                                    getcItems.getAll(cItems);
-                                }
-                            });
-                        }
+                        getc.getAll(cart);
                     }
+            }
+        });
+    }
+    public static void addToCart(String userId ,String cId, String iId, HashMap<String, ArrayList<String>> cart){
+        if(cart.get(cId)!=null) {
+            if (!cart.get(cId).contains(iId)) cart.get(cId).add(iId);
+        } else{
+            cart.put(cId,new ArrayList<String>());
+            cart.get(cId).add(iId);
+        }
+        String s="";
+        DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("users").child(userId).child("cart");
+        for (String k:cart.keySet()) {
+            for (String id:cart.get(k)) {
+                s+=k+"-"+id+",";
+            }
+        }
+        s = s.substring(0,s.length()-1);
+        ref.setValue(s);
+    }
+    public static void removeFromCart(String userId ,String cId, String iId, HashMap<String, ArrayList<String>> cart){
+        if(cart.get(cId)!=null) {
+            Log.d("lok01lk", "0: "+cart.toString());
+            if (cart.get(cId).contains(iId)) cart.get(cId).remove(iId);
+            Log.d("lok01lk", "1: "+cart.toString());
+        }
+        String s="";
+        DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("users").child(userId).child("cart");
+        for (String k:cart.keySet()) {
+            for (String id:cart.get(k)) {
+                s+=k+"-"+id+",";
+            }
+        }
+        if(!s.equals("")) s = s.substring(0,s.length()-1);
+        ref.setValue(s);
+    }
+
+
+    interface GetcItems{
+        void getAll(ArrayList<Order> items);
+    }
+    public static void getCartItems(String userId, GetcItems getcItems){
+        getCart(userId, new Getc() {
+            @Override
+            public void getAll(HashMap<String, ArrayList<String>> cart) {
+                ArrayList<Order> cItems = new ArrayList<Order>();
+                for (String k:cart.keySet()) {
+                    DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("mCategories").child(k).child("items");
+                    ref.get().addOnCompleteListener(new OnCompleteListener<DataSnapshot>() {
+                        @Override
+                        public void onComplete(@NonNull Task<DataSnapshot> task) {
+                            if(task.isSuccessful())
+                                for(DataSnapshot ds:task.getResult().getChildren()){
+                                    mItem item = ds.getValue(mItem.class);
+                                    if(cart.get(k).contains(item.getId()))
+                                        cItems.add(new Order(item.getName(), item.getImgName(), item.getPrice(), 0));
+                                }
+                            getcItems.getAll(cItems);
+                        }
+                    });
+                }
             }
         });
     }

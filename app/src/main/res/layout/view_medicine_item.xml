@@ -18,15 +18,17 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <ImageView
+        <ImageButton
             android:id="@+id/itemAdd"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:elevation="1dp"
-            android:src="@drawable/ic_outline_add_shopping_cart"
+            android:elevation="0dp"
+            android:backgroundTint="@color/white"
+            android:src="@drawable/ic_baseline_add_shopping_cart"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            android:padding="3dp"/>
+            android:clickable="true"
+            android:padding="7dp"/>
         <ImageView
             android:id="@+id/itemImg"
             android:layout_width="96dp"

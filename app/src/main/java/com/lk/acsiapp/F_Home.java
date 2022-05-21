@@ -1,6 +1,7 @@
 package com.lk.acsiapp;
 
 import android.graphics.Bitmap;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 
 import androidx.cardview.widget.CardView;
@@ -15,13 +16,17 @@ import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.google.firebase.auth.FirebaseAuth;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashMap;
 
 
 public class F_Home extends Fragment {
@@ -33,6 +38,7 @@ public class F_Home extends Fragment {
 
     private TextView categoryNameM;
     ArrayList<mCategory> categories;
+    HashMap<String, ArrayList<String>> cart;
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_f_home, container, false);
@@ -45,21 +51,27 @@ public class F_Home extends Fragment {
 
         categoryNameM = view.findViewById(R.id.categoryNameM);
 
-        mCategory.getAllCategories(new mCategory.GetCategories() {
+        mItem.getCart(FirebaseAuth.getInstance().getUid(), new mItem.Getc() {
             @Override
-            public void getAll(ArrayList<mCategory> categories) {
-                F_Home.this.categories = categories;
-                Collections.sort(F_Home.this.categories, new Comparator<mCategory>() {
+            public void getAll(HashMap<String, ArrayList<String>> cart) {
+                F_Home.this.cart = cart;
+                mCategory.getAllCategories(new mCategory.GetCategories() {
                     @Override
-                    public int compare(mCategory o1, mCategory o2) {
-                        return o1.getPosition()-o2.getPosition();
+                    public void getAll(ArrayList<mCategory> categories) {
+                        F_Home.this.categories = categories;
+                        Collections.sort(F_Home.this.categories, new Comparator<mCategory>() {
+                            @Override
+                            public int compare(mCategory o1, mCategory o2) {
+                                return o1.getPosition()-o2.getPosition();
+                            }
+                        });
+                        CustomAdapterCategories = new CustomAdapter();
+                        recyclerViewCategories.setAdapter(CustomAdapterCategories);
+
+                        CustomAdapterItems = new CustomAdapter(0);
+                        recyclerViewItems.setAdapter(CustomAdapterItems);
                     }
                 });
-                CustomAdapterCategories = new CustomAdapter();
-                recyclerViewCategories.setAdapter(CustomAdapterCategories);
-
-                CustomAdapterItems = new CustomAdapter(0);
-                recyclerViewItems.setAdapter(CustomAdapterItems);
             }
         });
 
@@ -96,7 +108,7 @@ public class F_Home extends Fragment {
             }
         }
         public class ViewHolder1 extends RecyclerView.ViewHolder {
-            private final ImageView itemAdd;
+            private final ImageButton itemAdd;
             private final ImageView itemImg;
             private final TextView itemName;
             private final TextView itemPrice;
@@ -111,7 +123,7 @@ public class F_Home extends Fragment {
                 itemOrder = view.findViewById(R.id.itemOrder);
             }
 
-            public ImageView getItemAdd() {
+            public ImageButton getItemAdd() {
                 return itemAdd;
             }
 
@@ -154,8 +166,6 @@ public class F_Home extends Fragment {
                             16,
                             dM);
                     params.width = (int)(dM.widthPixels/2-px);
-                    Log.d("lok01lk", "params.width: "+params.width);
-                    Log.d("lok01lk", "px: "+px);
                     view.setLayoutParams(params);
                     return new CustomAdapter.ViewHolder1(view);
             }
@@ -203,6 +213,31 @@ public class F_Home extends Fragment {
 
                         }
                     });
+
+
+                    if(cart.get(categories.get(CategoryId).getId())!=null) {
+                        if (cart.get(categories.get(CategoryId).getId()).contains(mItems.get(Holder.getAdapterPosition()).getId()))
+                           viewHolder1.getItemAdd().setImageResource(R.drawable.ic_baseline_remove_shopping_cart);
+                    }
+
+                    viewHolder1.getItemAdd().setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View view) {
+                            if(cart.get(categories.get(CategoryId).getId())!=null) {
+                                if (cart.get(categories.get(CategoryId).getId()).contains(mItems.get(Holder.getAdapterPosition()).getId())) {
+                                    viewHolder1.getItemAdd().setImageResource(R.drawable.ic_baseline_add_shopping_cart);
+                                    mItem.removeFromCart(FirebaseAuth.getInstance().getUid(), categories.get(CategoryId).getId(), mItems.get(Holder.getAdapterPosition()).getId(), cart);
+                                }else{
+                                    viewHolder1.getItemAdd().setImageResource(R.drawable.ic_baseline_remove_shopping_cart);
+                                    mItem.addToCart(FirebaseAuth.getInstance().getUid(), categories.get(CategoryId).getId(), mItems.get(Holder.getAdapterPosition()).getId(), cart);
+                                }
+                            }else{
+                                viewHolder1.getItemAdd().setImageResource(R.drawable.ic_baseline_remove_shopping_cart);
+                                mItem.addToCart(FirebaseAuth.getInstance().getUid(), categories.get(CategoryId).getId(), mItems.get(Holder.getAdapterPosition()).getId(), cart);
+                            }
+                        }
+                    });
+
                     break;
             }
         }
