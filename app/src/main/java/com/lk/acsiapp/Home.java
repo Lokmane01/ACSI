@@ -2,6 +2,7 @@ package com.lk.acsiapp;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 
 import android.app.Activity;
@@ -12,6 +13,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
@@ -34,8 +36,11 @@ public class Home extends AppCompatActivity {
     public static Context M;
     public static Home home;
     private static com.google.android.material.bottomnavigation.BottomNavigationView bottomNavigationView;
-    public ProgressBar progressBar;
-    public FrameLayout Frame;
+    private ProgressBar progressBar;
+    private FrameLayout Frame;
+    private CardView topNav;
+    private ImageView navImg;
+    private TextView navText;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -43,6 +48,9 @@ public class Home extends AppCompatActivity {
 
         M=this;
         home=Home.this;
+        topNav=findViewById(R.id.topNav);
+        navImg=findViewById(R.id.navImg);
+        navText=findViewById(R.id.navText);
         bottomNavigationView=findViewById(R.id.bottomNavigationView);
 
         progressBar=findViewById(R.id.progressBar);
@@ -58,12 +66,18 @@ public class Home extends AppCompatActivity {
             public boolean onNavigationItemSelected(@NonNull MenuItem item) {
                 switch (item.getItemId()) {
                     case R.id.Home:
+                        navImg.setImageResource(R.drawable.ic_outline_home);
+                        navText.setText("Home");
                         getSupportFragmentManager().beginTransaction().replace(R.id.Frame, new F_Home()).commit();
                         return true;
                     case R.id.Cart:
+                        navImg.setImageResource(R.drawable.ic_outline_shopping_cart);
+                        navText.setText("Cart");
                         getSupportFragmentManager().beginTransaction().replace(R.id.Frame, new F_Cart()).commit();
                         return true;
                     case R.id.Account:
+                        navImg.setImageResource(R.drawable.ic_outline_account);
+                        navText.setText("Account");
                         getSupportFragmentManager().beginTransaction().replace(R.id.Frame, new F_Account()).commit();
                         return true;
                 }
@@ -84,8 +98,10 @@ public class Home extends AppCompatActivity {
 
     public void showNav(Boolean b){
         if(b){
+            topNav.setVisibility(View.VISIBLE);
             bottomNavigationView.setVisibility(View.VISIBLE);
         }else{
+            topNav.setVisibility(View.GONE);
             bottomNavigationView.setVisibility(View.GONE);
         }
     }
