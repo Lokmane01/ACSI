@@ -56,6 +56,7 @@ public class F_Cart extends Fragment {
                 F_Cart.this.cart = cart;
                 Home.home.show(true);
                 up();
+                Total.setText("DZD "+sum());
                 CustomAdapterCartItems = new CustomAdapter();
                 recyclerViewCartItems.setAdapter(CustomAdapterCartItems);
             }
@@ -161,6 +162,7 @@ public class F_Cart extends Fragment {
             CustomAdapter.ViewHolder viewHolder = (CustomAdapter.ViewHolder) Holder;
             viewHolder.getcItemName().setText(items.get(Holder.getAdapterPosition()).getName());
             viewHolder.getcItemPrice().setText("DZD "+items.get(Holder.getAdapterPosition()).getPrice());
+            viewHolder.getcItemQuantity().setText(""+items.get(Holder.getAdapterPosition()).getQuantity());
 
             mItem.getItemImg(items.get(Holder.getAdapterPosition()).getImgName(), new mItem.GetImage() {
                 @Override
@@ -184,7 +186,7 @@ public class F_Cart extends Fragment {
             viewHolder.getcItemQuantityRemove().setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    if(items.get(Holder.getAdapterPosition()).getQuantity()>0) {
+                    if(items.get(Holder.getAdapterPosition()).getQuantity()>1) {
                         items.get(Holder.getAdapterPosition()).setQuantity(items.get(Holder.getAdapterPosition()).getQuantity() - 1);
                         viewHolder.getcItemQuantity().setText("" + items.get(Holder.getAdapterPosition()).getQuantity());
                         Total.setText("DZD "+sum());

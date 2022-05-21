@@ -231,7 +231,7 @@ public class F_Orders extends Fragment {
             viewHolder.getoItemQuantityRemove().setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    if(items.get(Holder.getAdapterPosition()).getQuantity()>0) {
+                    if(items.get(Holder.getAdapterPosition()).getQuantity()>1) {
                         items.get(Holder.getAdapterPosition()).setQuantity(items.get(Holder.getAdapterPosition()).getQuantity() - 1);
                         viewHolder.getoItemQuantityN().setText("" + items.get(Holder.getAdapterPosition()).getQuantity());
                     }

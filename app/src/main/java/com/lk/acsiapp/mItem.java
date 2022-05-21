@@ -117,7 +117,7 @@ public class mItem {
                                     for(DataSnapshot ds:task.getResult().getChildren()){
                                         mItem item = ds.getValue(mItem.class);
                                         if(cart.get(k).contains(item.getId()))
-                                            cItems.add(new Order(k ,item.getId(), item.getName(), item.getImgName(), item.getPrice(), 0));
+                                            cItems.add(new Order(k ,item.getId(), item.getName(), item.getImgName(), item.getPrice(), 1));
                                     }
                                 getcItems.getAll(cItems,cart);
                             }
