@@ -51,7 +51,7 @@ public class F_Home extends Fragment {
 
         categoryNameM = view.findViewById(R.id.categoryNameM);
 
-        mItem.getCart(FirebaseAuth.getInstance().getUid(), new mItem.Getc() {
+        Cart.getCart(FirebaseAuth.getInstance().getUid(), new Cart.GetCart() {
             @Override
             public void getAll(HashMap<String, ArrayList<String>> cart) {
                 F_Home.this.cart = cart;
@@ -226,14 +226,14 @@ public class F_Home extends Fragment {
                             if(cart.get(categories.get(CategoryId).getId())!=null) {
                                 if (cart.get(categories.get(CategoryId).getId()).contains(mItems.get(Holder.getAdapterPosition()).getId())) {
                                     viewHolder1.getItemAdd().setImageResource(R.drawable.ic_baseline_add_shopping_cart);
-                                    mItem.removeFromCart(FirebaseAuth.getInstance().getUid(), categories.get(CategoryId).getId(), mItems.get(Holder.getAdapterPosition()).getId(), cart);
+                                    Cart.removeFromCart(FirebaseAuth.getInstance().getUid(), categories.get(CategoryId).getId(), mItems.get(Holder.getAdapterPosition()).getId(), cart);
                                 }else{
                                     viewHolder1.getItemAdd().setImageResource(R.drawable.ic_baseline_remove_shopping_cart);
-                                    mItem.addToCart(FirebaseAuth.getInstance().getUid(), categories.get(CategoryId).getId(), mItems.get(Holder.getAdapterPosition()).getId(), cart);
+                                    Cart.addToCart(FirebaseAuth.getInstance().getUid(), categories.get(CategoryId).getId(), mItems.get(Holder.getAdapterPosition()).getId(), cart);
                                 }
                             }else{
                                 viewHolder1.getItemAdd().setImageResource(R.drawable.ic_baseline_remove_shopping_cart);
-                                mItem.addToCart(FirebaseAuth.getInstance().getUid(), categories.get(CategoryId).getId(), mItems.get(Holder.getAdapterPosition()).getId(), cart);
+                                Cart.addToCart(FirebaseAuth.getInstance().getUid(), categories.get(CategoryId).getId(), mItems.get(Holder.getAdapterPosition()).getId(), cart);
                             }
                         }
                     });

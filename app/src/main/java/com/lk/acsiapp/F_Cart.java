@@ -47,6 +47,18 @@ public class F_Cart extends Fragment {
             }
         });
 
+        BTNOrder.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Order.addOrders(FirebaseAuth.getInstance().getUid(), items, new Order.Status() {
+                    @Override
+                    public void getStatus(boolean status) {
+
+                    }
+                });
+            }
+        });
+
         return view;
     }
     private float sum(){

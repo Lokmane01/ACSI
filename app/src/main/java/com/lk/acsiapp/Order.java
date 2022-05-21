@@ -1,5 +1,15 @@
 package com.lk.acsiapp;
 
+import androidx.annotation.NonNull;
+
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+
+import java.util.ArrayList;
+
 public class Order {
     private String id;
     private String name;
@@ -55,5 +65,35 @@ public class Order {
 
     public void setQuantity(int quantity) {
         Quantity = quantity;
+    }
+
+
+    interface GetOrders{
+        void getAll(ArrayList<Order> orders);
+    }
+    public static void getCategoryItems(String userId, GetOrders getOrders){
+        DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("Orders").child(userId);
+        ArrayList<Order> orders = new ArrayList<Order>();
+        ref.get().addOnCompleteListener(new OnCompleteListener<DataSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DataSnapshot> task) {
+                if(task.isSuccessful())
+                    for(DataSnapshot ds:task.getResult().getChildren()){
+                        orders.add(ds.getValue(Order.class));
+                    }
+                getOrders.getAll(orders);
+            }
+        });
+    }
+    interface Status{
+        void getStatus(boolean status);
+    }
+    public static void addOrders(String userId, ArrayList<Order> orders, Status status){
+        DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("orders").child(userId);
+        for (Order order:orders) {
+            String key = ref.push().getKey();
+            order.setId(key);
+            ref.child(key).setValue(order);
+        }
     }
 }
