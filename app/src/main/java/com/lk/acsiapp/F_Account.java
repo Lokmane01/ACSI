@@ -1,5 +1,6 @@
 package com.lk.acsiapp;
 
+import android.content.Intent;
 import android.graphics.Bitmap;
 import android.os.Bundle;
 
@@ -9,6 +10,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.google.firebase.auth.FirebaseAuth;
@@ -18,6 +20,8 @@ public class F_Account extends Fragment {
     private TextView aFullName;
     private TextView aPhoneNumber;
 
+    private LinearLayout aOrders;
+    private LinearLayout logOut;
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_f_account, container, false);
@@ -25,6 +29,9 @@ public class F_Account extends Fragment {
         aImg = view.findViewById(R.id.aImg);
         aFullName = view.findViewById(R.id.aFullName);
         aPhoneNumber = view.findViewById(R.id.aPhoneNumber);
+
+        aOrders = view.findViewById(R.id.aOrders);
+        logOut = view.findViewById(R.id.logOut);
 
         Client.getProfile(FirebaseAuth.getInstance().getUid(), new Client.GetP() {
             @Override
@@ -41,6 +48,20 @@ public class F_Account extends Fragment {
             }
         });
 
+        aOrders.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Home.home.goTo(new F_Orders());
+            }
+        });
+        logOut.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                FirebaseAuth.getInstance().signOut();
+                startActivity(new Intent(Home.M, MainActivity.class));
+                getActivity().finish();
+            }
+        });
         return view;
     }
 }

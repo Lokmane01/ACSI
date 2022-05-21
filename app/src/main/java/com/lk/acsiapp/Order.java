@@ -1,5 +1,7 @@
 package com.lk.acsiapp;
 
+import android.util.Log;
+
 import androidx.annotation.NonNull;
 
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -71,8 +73,8 @@ public class Order {
     interface GetOrders{
         void getAll(ArrayList<Order> orders);
     }
-    public static void getCategoryItems(String userId, GetOrders getOrders){
-        DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("Orders").child(userId);
+    public static void getOrders(String userId, GetOrders getOrders){
+        DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("orders").child(userId);
         ArrayList<Order> orders = new ArrayList<Order>();
         ref.get().addOnCompleteListener(new OnCompleteListener<DataSnapshot>() {
             @Override

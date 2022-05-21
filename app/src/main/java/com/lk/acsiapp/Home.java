@@ -2,7 +2,9 @@ package com.lk.acsiapp;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.Fragment;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
@@ -28,6 +30,7 @@ public class Home extends AppCompatActivity {
     DatabaseReference ref;
 
     public static Context M;
+    public static Home home;
     private static com.google.android.material.bottomnavigation.BottomNavigationView bottomNavigationView;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,6 +38,7 @@ public class Home extends AppCompatActivity {
         setContentView(R.layout.activity_home);
 
         M=this;
+        home=Home.this;
         bottomNavigationView=findViewById(R.id.bottomNavigationView);
 
         auth = FirebaseAuth.getInstance();
@@ -60,5 +64,8 @@ public class Home extends AppCompatActivity {
             }
         });
 
+    }
+    public void goTo(Fragment fragment){
+        getSupportFragmentManager().beginTransaction().replace(R.id.Frame, fragment).commit();
     }
 }
