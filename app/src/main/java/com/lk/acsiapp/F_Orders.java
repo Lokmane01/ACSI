@@ -13,6 +13,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.google.firebase.auth.FirebaseAuth;
@@ -26,10 +27,16 @@ public class F_Orders extends Fragment {
     private RecyclerView recyclerViewOrdersItems;
     private CustomAdapter CustomAdapterOrdersItems;
 
+    private LinearLayout oBack;
+
     ArrayList<Order> items;
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_f_orders, container, false);
+
+        Home.home.showNav(false);
+
+        oBack = view.findViewById(R.id.oBack);
 
         recyclerViewOrdersItems = view.findViewById(R.id.recyclerViewOrdersItems);
         recyclerViewOrdersItems.setLayoutManager(new LinearLayoutManager(getActivity(),RecyclerView.VERTICAL,true));
@@ -45,7 +52,13 @@ public class F_Orders extends Fragment {
             }
         });
 
-
+        oBack.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Home.home.goTo(new F_Account());
+                Home.home.showNav(true);
+            }
+        });
         return view;
     }
 

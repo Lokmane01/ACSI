@@ -81,6 +81,14 @@ public class Home extends AppCompatActivity {
             progressBar.setVisibility(View.VISIBLE);
         }
     }
+
+    public void showNav(Boolean b){
+        if(b){
+            bottomNavigationView.setVisibility(View.VISIBLE);
+        }else{
+            bottomNavigationView.setVisibility(View.GONE);
+        }
+    }
     public void goTo(Fragment fragment){
         getSupportFragmentManager().beginTransaction().replace(R.id.Frame, fragment).commit();
     }
