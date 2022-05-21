@@ -20,6 +20,8 @@ import com.google.firebase.auth.FirebaseAuth;
 
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Locale;
 
 
@@ -39,13 +41,21 @@ public class F_Orders extends Fragment {
         oBack = view.findViewById(R.id.oBack);
 
         recyclerViewOrdersItems = view.findViewById(R.id.recyclerViewOrdersItems);
-        recyclerViewOrdersItems.setLayoutManager(new LinearLayoutManager(getActivity(),RecyclerView.VERTICAL,true));
+        recyclerViewOrdersItems.setLayoutManager(new LinearLayoutManager(getActivity(),RecyclerView.VERTICAL,false));
 
         Home.home.show(false);
         Order.getOrders(FirebaseAuth.getInstance().getUid(), new Order.GetOrders() {
             @Override
             public void getAll(ArrayList<Order> orders) {
                 items = orders;
+                Collections.sort(items, new Comparator<Order>() {
+                    @Override
+                    public int compare(Order o1, Order o2) {
+                        if(o1.getTimeStamp()>o2.getTimeStamp()) return -1;
+                        else if(o1.getTimeStamp()<o2.getTimeStamp()) return 1;
+                        else return 0;
+                    }
+                });
                 Home.home.show(true);
                 CustomAdapterOrdersItems = new CustomAdapter();
                 recyclerViewOrdersItems.setAdapter(CustomAdapterOrdersItems);

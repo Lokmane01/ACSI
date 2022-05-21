@@ -118,6 +118,26 @@ public class Order {
     interface Status{
         void getStatus(boolean status);
     }
+    public static void deleteOrder(String userId, String id,  Status status){
+        DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("orders").child(userId).child(id);
+        ref.removeValue().addOnCompleteListener(new OnCompleteListener<Void>() {
+            @Override
+            public void onComplete(@NonNull Task<Void> task) {
+                if(task.isSuccessful()) status.getStatus(true);
+                else status.getStatus(false);
+            }
+        });
+    }
+    public static void editOrder(String userId, Order order,  Status status){
+        DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("orders").child(userId).child(order.getId());
+        ref.setValue(order).addOnCompleteListener(new OnCompleteListener<Void>() {
+            @Override
+            public void onComplete(@NonNull Task<Void> task) {
+                if(task.isSuccessful()) status.getStatus(true);
+                else status.getStatus(false);
+            }
+        });
+    }
     public static void addOrders(String userId, ArrayList<Order> orders, Status status){
         DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("orders").child(userId);
         for (Order order:orders) {
