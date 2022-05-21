@@ -3,14 +3,18 @@ package com.lk.acsiapp;
 import android.graphics.Bitmap;
 import android.os.Bundle;
 
+import androidx.appcompat.widget.Toolbar;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.text.format.DateFormat;
 import android.view.LayoutInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -75,19 +79,43 @@ public class F_Orders extends Fragment {
     public class CustomAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
         public class ViewHolder extends RecyclerView.ViewHolder {
+            private final androidx.constraintlayout.widget.ConstraintLayout oView;
+            private final androidx.appcompat.widget.Toolbar oNav;
             private final ImageView oItemImg;
             private final TextView oItemName;
             private final TextView oItemPrice;
             private final TextView oItemQuantity;
             private final TextView oItemTimeStamp;
 
+            private final LinearLayout oEdit;
+            private final ImageButton oItemQuantityRemove;
+            private final TextView oItemQuantityN;
+            private final ImageButton oItemQuantityAdd;
+            private final Button oSave;
+
             public ViewHolder(View view) {
                 super(view);
+                oView = view.findViewById(R.id.oView);
+                oNav = view.findViewById(R.id.oNav);
                 oItemImg = view.findViewById(R.id.oItemImg);
                 oItemName = view.findViewById(R.id.oItemName);
                 oItemPrice = view.findViewById(R.id.oItemPrice);
                 oItemQuantity = view.findViewById(R.id.oItemQuantity);
                 oItemTimeStamp = view.findViewById(R.id.oItemTimeStamp);
+
+                oEdit = view.findViewById(R.id.oEdit);
+                oItemQuantityRemove = view.findViewById(R.id.oItemQuantityRemove);
+                oItemQuantityN = view.findViewById(R.id.oItemQuantityN);
+                oItemQuantityAdd = view.findViewById(R.id.oItemQuantityAdd);
+                oSave = view.findViewById(R.id.oSave);
+            }
+
+            public ConstraintLayout getoView() {
+                return oView;
+            }
+
+            public Toolbar getoNav() {
+                return oNav;
             }
 
             public ImageView getoItemImg() {
@@ -108,6 +136,26 @@ public class F_Orders extends Fragment {
 
             public TextView getoItemTimeStamp() {
                 return oItemTimeStamp;
+            }
+
+            public LinearLayout getoEdit() {
+                return oEdit;
+            }
+
+            public ImageButton getoItemQuantityRemove() {
+                return oItemQuantityRemove;
+            }
+
+            public TextView getoItemQuantityN() {
+                return oItemQuantityN;
+            }
+
+            public ImageButton getoItemQuantityAdd() {
+                return oItemQuantityAdd;
+            }
+
+            public Button getoSave() {
+                return oSave;
             }
         }
         public CustomAdapter() {
@@ -134,6 +182,74 @@ public class F_Orders extends Fragment {
                 @Override
                 public void Image(Bitmap bitmap) {
                     viewHolder.getoItemImg().setImageBitmap(bitmap);
+                }
+            });
+
+            viewHolder.getoView().setOnLongClickListener(new View.OnLongClickListener() {
+                @Override
+                public boolean onLongClick(View view) {
+                    viewHolder.oNav.showOverflowMenu();
+                    return false;
+                }
+            });
+            viewHolder.oNav.setOnMenuItemClickListener(new Toolbar.OnMenuItemClickListener() {
+                @Override
+                public boolean onMenuItemClick(MenuItem item) {
+                    switch (item.getItemId()){
+                        case R.id.Edit:
+                            viewHolder.getoItemQuantityN().setText("" + items.get(Holder.getAdapterPosition()).getQuantity());
+                            viewHolder.getoItemQuantity().setVisibility(View.GONE);
+                            viewHolder.getoEdit().setVisibility(View.VISIBLE);
+                            break;
+                        case R.id.Delete:
+                            Order.deleteOrder(FirebaseAuth.getInstance().getUid(), items.get(Holder.getAdapterPosition()).getId(), new Order.Status() {
+                                @Override
+                                public void getStatus(boolean status) {
+                                    if(status){
+                                        items.remove(Holder.getAdapterPosition());
+                                        notifyItemRemoved(Holder.getAdapterPosition());
+                                        notifyItemRangeChanged(Holder.getAdapterPosition(), items.size());
+                                    }
+                                }
+                            });
+                            break;
+                    }
+                    return false;
+                }
+            });
+            viewHolder.getoItemQuantityAdd().setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    mCategory category = Home.categories.stream().filter(mCategory -> items.get(Holder.getAdapterPosition()).getcId().equals(mCategory.getId())).findFirst().orElse(null);
+                    mItem item = category.getItems().stream().filter(mItem -> items.get(Holder.getAdapterPosition()).getiId().equals(mItem.getId())).findFirst().orElse(null);
+                    if(item.getAvailableNumber()>items.get(Holder.getAdapterPosition()).getQuantity()) {
+                        items.get(Holder.getAdapterPosition()).setQuantity(items.get(Holder.getAdapterPosition()).getQuantity() + 1);
+                        viewHolder.getoItemQuantityN().setText("" + items.get(Holder.getAdapterPosition()).getQuantity());
+                    }
+                }
+            });
+            viewHolder.getoItemQuantityRemove().setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    if(items.get(Holder.getAdapterPosition()).getQuantity()>0) {
+                        items.get(Holder.getAdapterPosition()).setQuantity(items.get(Holder.getAdapterPosition()).getQuantity() - 1);
+                        viewHolder.getoItemQuantityN().setText("" + items.get(Holder.getAdapterPosition()).getQuantity());
+                    }
+                }
+            });
+            viewHolder.getoSave().setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    Order.editOrder(FirebaseAuth.getInstance().getUid(), items.get(Holder.getAdapterPosition()), new Order.Status() {
+                        @Override
+                        public void getStatus(boolean status) {
+                            if(status){
+                                viewHolder.getoItemQuantity().setText("" + items.get(Holder.getAdapterPosition()).getQuantity());
+                                viewHolder.getoItemQuantity().setVisibility(View.VISIBLE);
+                                viewHolder.getoEdit().setVisibility(View.GONE);
+                            }
+                        }
+                    });
                 }
             });
 
