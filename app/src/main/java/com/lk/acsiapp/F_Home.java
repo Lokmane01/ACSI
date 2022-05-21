@@ -37,8 +37,6 @@ public class F_Home extends Fragment {
     private CustomAdapter CustomAdapterItems;
 
     private TextView categoryNameM;
-    ArrayList<mCategory> categories;
-    HashMap<String, ArrayList<String>> cart;
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_f_home, container, false);
@@ -55,13 +53,13 @@ public class F_Home extends Fragment {
         Cart.getCart(FirebaseAuth.getInstance().getUid(), new Cart.GetCart() {
             @Override
             public void getAll(HashMap<String, ArrayList<String>> cart) {
-                F_Home.this.cart = cart;
+                Home.cart = cart;
                 mCategory.getAllCategories(new mCategory.GetCategories() {
                     @Override
                     public void getAll(ArrayList<mCategory> categories) {
                         Home.home.show(true);
-                        F_Home.this.categories = categories;
-                        Collections.sort(F_Home.this.categories, new Comparator<mCategory>() {
+                        Home.categories = categories;
+                        Collections.sort(Home.categories, new Comparator<mCategory>() {
                             @Override
                             public int compare(mCategory o1, mCategory o2) {
                                 return o1.getPosition()-o2.getPosition();
@@ -177,9 +175,9 @@ public class F_Home extends Fragment {
             switch (ViewType){
                 case 0:
                     ViewHolder viewHolder = (ViewHolder) Holder;
-                    viewHolder.getCategoryName().setText(categories.get(Holder.getAdapterPosition()).getName());
+                    viewHolder.getCategoryName().setText(Home.categories.get(Holder.getAdapterPosition()).getName());
 
-                    mCategory.getCategoryImg(categories.get(Holder.getAdapterPosition()).getImgName(), new mCategory.GetImage() {
+                    mCategory.getCategoryImg(Home.categories.get(Holder.getAdapterPosition()).getImgName(), new mCategory.GetImage() {
                         @Override
                         public void Image(Bitmap bitmap) {
                             viewHolder.getCategoryImg().setImageBitmap(bitmap);
@@ -189,7 +187,7 @@ public class F_Home extends Fragment {
                     viewHolder.getCategoryCard().setOnClickListener(new View.OnClickListener() {
                         @Override
                         public void onClick(View v) {
-                            categoryNameM.setText(categories.get(Holder.getAdapterPosition()).getName()+" Medicines");
+                            categoryNameM.setText(Home.categories.get(Holder.getAdapterPosition()).getName()+" Medicines");
                             CustomAdapterItems = new CustomAdapter(Holder.getAdapterPosition());
                             recyclerViewItems.setAdapter(CustomAdapterItems);
                         }
@@ -197,7 +195,7 @@ public class F_Home extends Fragment {
                     break;
                 case 1:
                     ViewHolder1 viewHolder1 = (ViewHolder1) Holder;
-                    ArrayList<mItem> mItems = categories.get(CategoryId).getItems();
+                    ArrayList<mItem> mItems = Home.categories.get(CategoryId).getItems();
                     viewHolder1.getItemName().setText(mItems.get(Holder.getAdapterPosition()).getName());
                     viewHolder1.getItemPrice().setText(mItems.get(Holder.getAdapterPosition()).getPrice()+" DZD");
                     viewHolder1.getItemOrder().setText(mItems.get(Holder.getAdapterPosition()).getOrderNumber()+" sold");
@@ -217,25 +215,25 @@ public class F_Home extends Fragment {
                     });
 
 
-                    if(cart.get(categories.get(CategoryId).getId())!=null) {
-                        if (cart.get(categories.get(CategoryId).getId()).contains(mItems.get(Holder.getAdapterPosition()).getId()))
+                    if(Home.cart.get(Home.categories.get(CategoryId).getId())!=null) {
+                        if (Home.cart.get(Home.categories.get(CategoryId).getId()).contains(mItems.get(Holder.getAdapterPosition()).getId()))
                            viewHolder1.getItemAdd().setImageResource(R.drawable.ic_baseline_remove_shopping_cart);
                     }
 
                     viewHolder1.getItemAdd().setOnClickListener(new View.OnClickListener() {
                         @Override
                         public void onClick(View view) {
-                            if(cart.get(categories.get(CategoryId).getId())!=null) {
-                                if (cart.get(categories.get(CategoryId).getId()).contains(mItems.get(Holder.getAdapterPosition()).getId())) {
+                            if(Home.cart.get(Home.categories.get(CategoryId).getId())!=null) {
+                                if (Home.cart.get(Home.categories.get(CategoryId).getId()).contains(mItems.get(Holder.getAdapterPosition()).getId())) {
                                     viewHolder1.getItemAdd().setImageResource(R.drawable.ic_baseline_add_shopping_cart);
-                                    Cart.removeFromCart(FirebaseAuth.getInstance().getUid(), categories.get(CategoryId).getId(), mItems.get(Holder.getAdapterPosition()).getId(), cart);
+                                    Cart.removeFromCart(FirebaseAuth.getInstance().getUid(), Home.categories.get(CategoryId).getId(), mItems.get(Holder.getAdapterPosition()).getId(), Home.cart);
                                 }else{
                                     viewHolder1.getItemAdd().setImageResource(R.drawable.ic_baseline_remove_shopping_cart);
-                                    Cart.addToCart(FirebaseAuth.getInstance().getUid(), categories.get(CategoryId).getId(), mItems.get(Holder.getAdapterPosition()).getId(), cart);
+                                    Cart.addToCart(FirebaseAuth.getInstance().getUid(), Home.categories.get(CategoryId).getId(), mItems.get(Holder.getAdapterPosition()).getId(), Home.cart);
                                 }
                             }else{
                                 viewHolder1.getItemAdd().setImageResource(R.drawable.ic_baseline_remove_shopping_cart);
-                                Cart.addToCart(FirebaseAuth.getInstance().getUid(), categories.get(CategoryId).getId(), mItems.get(Holder.getAdapterPosition()).getId(), cart);
+                                Cart.addToCart(FirebaseAuth.getInstance().getUid(), Home.categories.get(CategoryId).getId(), mItems.get(Holder.getAdapterPosition()).getId(), Home.cart);
                             }
                         }
                     });
@@ -247,9 +245,9 @@ public class F_Home extends Fragment {
         public int getItemCount() {
             switch (ViewType){
                 default:
-                    return categories.size();
+                    return Home.categories.size();
                 case 1:
-                    return categories.get(CategoryId).getItems().size();
+                    return Home.categories.get(CategoryId).getItems().size();
             }
         }
     }

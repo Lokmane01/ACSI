@@ -75,7 +75,6 @@ public class F_Cart extends Fragment {
                             Cart.emptyCart(FirebaseAuth.getInstance().getUid());
                             cart.clear();
                             items.clear();
-                            Home.home.goTo(new F_Orders());
                         }
                     }
                 });
@@ -173,9 +172,13 @@ public class F_Cart extends Fragment {
             viewHolder.getcItemQuantityAdd().setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    items.get(Holder.getAdapterPosition()).setQuantity(items.get(Holder.getAdapterPosition()).getQuantity()+1);
-                    viewHolder.getcItemQuantity().setText(""+items.get(Holder.getAdapterPosition()).getQuantity());
-                    Total.setText("DZD "+sum());
+                    mCategory category = Home.categories.stream().filter(mCategory -> items.get(Holder.getAdapterPosition()).getcId().equals(mCategory.getId())).findFirst().orElse(null);
+                    mItem item = category.getItems().stream().filter(mItem -> items.get(Holder.getAdapterPosition()).getiId().equals(mItem.getId())).findFirst().orElse(null);
+                    if(item.getAvailableNumber()>items.get(Holder.getAdapterPosition()).getQuantity()) {
+                        items.get(Holder.getAdapterPosition()).setQuantity(items.get(Holder.getAdapterPosition()).getQuantity() + 1);
+                        viewHolder.getcItemQuantity().setText("" + items.get(Holder.getAdapterPosition()).getQuantity());
+                        Total.setText("DZD " + sum());
+                    }
                 }
             });
             viewHolder.getcItemQuantityRemove().setOnClickListener(new View.OnClickListener() {

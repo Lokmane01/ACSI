@@ -25,6 +25,8 @@ import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Objects;
 
 public class Home extends AppCompatActivity {
@@ -41,6 +43,10 @@ public class Home extends AppCompatActivity {
     private CardView topNav;
     private ImageView navImg;
     private TextView navText;
+
+
+    public static ArrayList<mCategory> categories;
+    public static HashMap<String, ArrayList<String>> cart;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -57,7 +63,6 @@ public class Home extends AppCompatActivity {
         Frame=findViewById(R.id.Frame);
 
         auth = FirebaseAuth.getInstance();
-
 
         getSupportFragmentManager().beginTransaction().replace(R.id.Frame, new F_Home()).commit();
 
