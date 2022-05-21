@@ -17,7 +17,8 @@ public class Order {
     private String name;
     private String imgName;
     private float price;
-    private int Quantity;
+    private int quantity;
+    private Long timeStamp;
 
     public Order() {
     }
@@ -26,7 +27,7 @@ public class Order {
         this.name = name;
         this.imgName = imgName;
         this.price = price;
-        Quantity = quantity;
+        this.quantity = quantity;
     }
 
     public String getId() {
@@ -62,13 +63,20 @@ public class Order {
     }
 
     public int getQuantity() {
-        return Quantity;
+        return quantity;
     }
 
     public void setQuantity(int quantity) {
-        Quantity = quantity;
+        this.quantity = quantity;
     }
 
+    public Long getTimeStamp() {
+        return timeStamp;
+    }
+
+    public void setTimeStamp(Long timeStamp) {
+        this.timeStamp = timeStamp;
+    }
 
     interface GetOrders{
         void getAll(ArrayList<Order> orders);

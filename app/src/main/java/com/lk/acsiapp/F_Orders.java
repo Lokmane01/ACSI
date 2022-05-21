@@ -7,6 +7,7 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.text.format.DateFormat;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -17,6 +18,8 @@ import android.widget.TextView;
 import com.google.firebase.auth.FirebaseAuth;
 
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Locale;
 
 
 public class F_Orders extends Fragment {
@@ -50,12 +53,16 @@ public class F_Orders extends Fragment {
             private final ImageView oItemImg;
             private final TextView oItemName;
             private final TextView oItemPrice;
+            private final TextView oItemQuantity;
+            private final TextView oItemTimeStamp;
 
             public ViewHolder(View view) {
                 super(view);
                 oItemImg = view.findViewById(R.id.oItemImg);
                 oItemName = view.findViewById(R.id.oItemName);
                 oItemPrice = view.findViewById(R.id.oItemPrice);
+                oItemQuantity = view.findViewById(R.id.oItemQuantity);
+                oItemTimeStamp = view.findViewById(R.id.oItemTimeStamp);
             }
 
             public ImageView getoItemImg() {
@@ -69,6 +76,14 @@ public class F_Orders extends Fragment {
             public TextView getoItemPrice() {
                 return oItemPrice;
             }
+
+            public TextView getoItemQuantity() {
+                return oItemQuantity;
+            }
+
+            public TextView getoItemTimeStamp() {
+                return oItemTimeStamp;
+            }
         }
         public CustomAdapter() {
         }
@@ -81,6 +96,13 @@ public class F_Orders extends Fragment {
         public void onBindViewHolder(RecyclerView.ViewHolder Holder,final int position) {
             CustomAdapter.ViewHolder viewHolder = (CustomAdapter.ViewHolder) Holder;
             viewHolder.getoItemName().setText(items.get(Holder.getAdapterPosition()).getName());
+            viewHolder.getoItemQuantity().setText(items.get(Holder.getAdapterPosition()).getQuantity()+"");
+
+            Calendar cal = Calendar.getInstance(Locale.ENGLISH);
+            cal.setTimeInMillis(items.get(Holder.getAdapterPosition()).getTimeStamp() * 1000);
+            String date = DateFormat.format("dd MMMM yyyy", cal).toString();
+
+            viewHolder.getoItemTimeStamp().setText(date);
             viewHolder.getoItemPrice().setText("DZD "+items.get(Holder.getAdapterPosition()).getPrice()*items.get(Holder.getAdapterPosition()).getQuantity());
 
             mItem.getItemImg(items.get(Holder.getAdapterPosition()).getImgName(), new mItem.GetImage() {

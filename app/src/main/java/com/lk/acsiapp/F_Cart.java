@@ -50,6 +50,10 @@ public class F_Cart extends Fragment {
         BTNOrder.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+
+                for (Order o:items) {
+                    o.setTimeStamp(System.currentTimeMillis()/1000);
+                }
                 Order.addOrders(FirebaseAuth.getInstance().getUid(), items, new Order.Status() {
                     @Override
                     public void getStatus(boolean status) {
