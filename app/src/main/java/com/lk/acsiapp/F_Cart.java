@@ -8,6 +8,7 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -76,6 +77,8 @@ public class F_Cart extends Fragment {
                             Cart.emptyCart(FirebaseAuth.getInstance().getUid());
                             cart.clear();
                             items.clear();
+                            Home.home.show(true);
+                            up();
                         }
                     }
                 });
