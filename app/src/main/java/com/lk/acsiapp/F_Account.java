@@ -40,7 +40,7 @@ public class F_Account extends Fragment {
                 aFullName.setText(client.getFirstName()+" "+client.getLastName());
                 aPhoneNumber.setText(client.getPhoneNumber());
 
-                Client.getItemImg(client.getImgName(), new Client.GetImage() {
+                Client.getImg(client.getImgName(), new GetImage() {
                     @Override
                     public void Image(Bitmap bitmap) {
                         aImg.setImageBitmap(bitmap);

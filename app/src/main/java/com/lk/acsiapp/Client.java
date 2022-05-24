@@ -96,9 +96,6 @@ public class Client {
     }
 
 
-    interface GetImage{
-        void Image(Bitmap bitmap);
-    }
     public static void getImg(String imgName, GetImage getImage){
         StorageReference islandRef = FirebaseStorage.getInstance().getReference().child("users/"+imgName);
 

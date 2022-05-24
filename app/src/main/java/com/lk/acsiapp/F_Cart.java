@@ -70,7 +70,7 @@ public class F_Cart extends Fragment {
                 for (Order o:items) {
                     o.setTimeStamp(System.currentTimeMillis()/1000);
                 }
-                Order.addOrders(FirebaseAuth.getInstance().getUid(), items, new Order.Status() {
+                Order.addOrders(FirebaseAuth.getInstance().getUid(), items, new Status() {
                     @Override
                     public void getStatus(boolean status) {
                         if(status) {
@@ -167,7 +167,7 @@ public class F_Cart extends Fragment {
             viewHolder.getcItemPrice().setText("DZD "+items.get(Holder.getAdapterPosition()).getPrice());
             viewHolder.getcItemQuantity().setText(""+items.get(Holder.getAdapterPosition()).getQuantity());
 
-            mItem.getItemImg(items.get(Holder.getAdapterPosition()).getImgName(), new mItem.GetImage() {
+            mItem.getItemImg(items.get(Holder.getAdapterPosition()).getImgName(), new GetImage() {
                 @Override
                 public void Image(Bitmap bitmap) {
                     viewHolder.getcItemImg().setImageBitmap(bitmap);

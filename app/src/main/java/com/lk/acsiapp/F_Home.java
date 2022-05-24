@@ -200,7 +200,7 @@ public class F_Home extends Fragment {
                     viewHolder1.getItemPrice().setText(mItems.get(Holder.getAdapterPosition()).getPrice()+" DZD");
                     viewHolder1.getItemOrder().setText(mItems.get(Holder.getAdapterPosition()).getOrderNumber()+" sold");
 
-                    mItem.getItemImg(mItems.get(Holder.getAdapterPosition()).getImgName(), new mItem.GetImage() {
+                    mItem.getItemImg(mItems.get(Holder.getAdapterPosition()).getImgName(), new GetImage() {
                         @Override
                         public void Image(Bitmap bitmap) {
                             viewHolder1.getItemImg().setImageBitmap(bitmap);

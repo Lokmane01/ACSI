@@ -178,7 +178,7 @@ public class F_Orders extends Fragment {
             viewHolder.getoItemTimeStamp().setText(date);
             viewHolder.getoItemPrice().setText("DZD "+items.get(Holder.getAdapterPosition()).getPrice()*items.get(Holder.getAdapterPosition()).getQuantity());
 
-            mItem.getItemImg(items.get(Holder.getAdapterPosition()).getImgName(), new mItem.GetImage() {
+            mItem.getItemImg(items.get(Holder.getAdapterPosition()).getImgName(), new GetImage() {
                 @Override
                 public void Image(Bitmap bitmap) {
                     viewHolder.getoItemImg().setImageBitmap(bitmap);
@@ -202,7 +202,7 @@ public class F_Orders extends Fragment {
                             viewHolder.getoEdit().setVisibility(View.VISIBLE);
                             break;
                         case R.id.Delete:
-                            Order.deleteOrder(FirebaseAuth.getInstance().getUid(), items.get(Holder.getAdapterPosition()).getId(), new Order.Status() {
+                            Order.deleteOrder(FirebaseAuth.getInstance().getUid(), items.get(Holder.getAdapterPosition()).getId(), new Status() {
                                 @Override
                                 public void getStatus(boolean status) {
                                     if(status){
@@ -240,7 +240,7 @@ public class F_Orders extends Fragment {
             viewHolder.getoSave().setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    Order.editOrder(FirebaseAuth.getInstance().getUid(), items.get(Holder.getAdapterPosition()), new Order.Status() {
+                    Order.editOrder(FirebaseAuth.getInstance().getUid(), items.get(Holder.getAdapterPosition()), new Status() {
                         @Override
                         public void getStatus(boolean status) {
                             if(status){
