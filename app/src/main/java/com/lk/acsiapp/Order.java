@@ -115,9 +115,6 @@ public class Order {
             }
         });
     }
-    interface Status{
-        void getStatus(boolean status);
-    }
     public static void deleteOrder(String userId, String id,  Status status){
         DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("orders").child(userId).child(id);
         ref.removeValue().addOnCompleteListener(new OnCompleteListener<Void>() {

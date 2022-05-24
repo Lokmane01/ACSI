@@ -50,9 +50,9 @@ public class Address {
         this.zip = zip;
     }
 
-    public void save(String id, String address, String city, String state, String zip){
+    public void save(String userId, Address address){
         DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("users");
-        ref.child(id).child("Address").setValue(new Address(address, city, state, zip));
+        ref.child(userId).child("Address").setValue(address);
     }
 
 }

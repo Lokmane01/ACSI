@@ -78,9 +78,7 @@ public class Cart {
     }
     public static void removeFromCart(String userId ,String cId, String iId, HashMap<String, ArrayList<String>> cart){
         if(cart.get(cId)!=null) {
-            Log.d("lok01lk", "0: "+cart.toString());
             if (cart.get(cId).contains(iId)) cart.get(cId).remove(iId);
-            Log.d("lok01lk", "1: "+cart.toString());
         }
         String s="";
         DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("users").child(userId).child("cart");

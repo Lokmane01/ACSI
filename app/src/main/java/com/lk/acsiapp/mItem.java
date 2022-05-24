@@ -81,7 +81,7 @@ public class mItem {
     interface GetItems{
         void getAll(ArrayList<mItem> items);
     }
-    public static void getCategoryItems(String categoryId, mItem.GetItems getItems){
+    public static void getCategoryItems(String categoryId, GetItems getItems){
         DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("mCategories").child(categoryId).child("items");
         ArrayList<mItem> mItems = new ArrayList<mItem>();
         ref.get().addOnCompleteListener(new OnCompleteListener<DataSnapshot>() {
@@ -127,9 +127,7 @@ public class mItem {
         });
     }
 
-    interface GetImage{
-        void Image(Bitmap bitmap);
-    }
+
     public static void getItemImg(String imgName, GetImage getImage){
         StorageReference islandRef = FirebaseStorage.getInstance().getReference().child("images/items/"+imgName);
 

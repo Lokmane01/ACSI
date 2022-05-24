@@ -43,20 +43,20 @@ public class signUp extends AppCompatActivity {
         signUp.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if(Patterns.EMAIL_ADDRESS.matcher(email.getText().toString()).matches())
-                    Login.signUp(email.getText().toString(), pass.getText().toString(), firstName.getText().toString(), lastName.getText().toString(), phoneNumber.getText().toString(), new Login.Status() {
+                if(Patterns.EMAIL_ADDRESS.matcher(email.getText().toString()).matches()) {
+                    Client client=new Client(email.getText().toString(), firstName.getText().toString(), lastName.getText().toString(), phoneNumber.getText().toString());
+                    Login.signUp(client, pass.getText().toString(), new Login.Status() {
                         @Override
                         public void isSuccessful(Boolean b) {
-                            if(b){
+                            if (b) {
                                 startActivity(new Intent(signUp.this, MainActivity.class));
                                 finish();
-                            }
-                            else
-                                Toast.makeText(signUp.this,"Error",Toast.LENGTH_LONG).show();
+                            } else
+                                Toast.makeText(signUp.this, "Error", Toast.LENGTH_LONG).show();
 
                         }
                     });
-                else
+                }else
                     Toast.makeText(signUp.this,"invalid email",Toast.LENGTH_LONG).show();
             }
         });

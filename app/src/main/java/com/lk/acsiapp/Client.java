@@ -17,6 +17,7 @@ import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
 
 public class Client {
+    private String id;
     private String email;
     private String firstName;
     private String lastName;
@@ -33,6 +34,13 @@ public class Client {
         this.phoneNumber = phoneNumber;
     }
 
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
 
     public String getEmail() {
         return email;
@@ -91,7 +99,7 @@ public class Client {
     interface GetImage{
         void Image(Bitmap bitmap);
     }
-    public static void getItemImg(String imgName, GetImage getImage){
+    public static void getImg(String imgName, GetImage getImage){
         StorageReference islandRef = FirebaseStorage.getInstance().getReference().child("users/"+imgName);
 
         final long ONE_MEGABYTE = 1024 * 1024;

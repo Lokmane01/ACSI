@@ -60,11 +60,10 @@ public class Login {
             });
 
     }
-    public static void signUp(String email,String pass, String firstName, String lastName, String phoneNumber, Status status){
+    public static void signUp(Client client, String pass, Status status){
         FirebaseAuth auth= FirebaseAuth.getInstance();
         DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("users");
-        Client client = new Client(email, firstName, lastName, phoneNumber);
-        auth.createUserWithEmailAndPassword(email,pass)
+        auth.createUserWithEmailAndPassword(client.getEmail(),pass)
                 .addOnCompleteListener(new OnCompleteListener<AuthResult>() {
                     @Override
                     public void onComplete(@NonNull Task<AuthResult> task) {
