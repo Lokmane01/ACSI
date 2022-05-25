@@ -192,7 +192,7 @@ public class F_Orders extends Fragment {
                     return false;
                 }
             });
-            viewHolder.oNav.setOnMenuItemClickListener(new Toolbar.OnMenuItemClickListener() {
+            viewHolder.getoNav().setOnMenuItemClickListener(new Toolbar.OnMenuItemClickListener() {
                 @Override
                 public boolean onMenuItemClick(MenuItem item) {
                     switch (item.getItemId()){
