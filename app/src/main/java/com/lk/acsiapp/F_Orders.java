@@ -188,7 +188,7 @@ public class F_Orders extends Fragment {
             viewHolder.getoView().setOnLongClickListener(new View.OnLongClickListener() {
                 @Override
                 public boolean onLongClick(View view) {
-                    viewHolder.oNav.showOverflowMenu();
+                    viewHolder.getoNav().showOverflowMenu();
                     return false;
                 }
             });
