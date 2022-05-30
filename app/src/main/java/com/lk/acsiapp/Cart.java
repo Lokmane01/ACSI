@@ -1,6 +1,5 @@
 package com.lk.acsiapp;
 
-import android.util.Log;
 
 import androidx.annotation.NonNull;
 
@@ -42,11 +41,11 @@ public class Cart {
                         if(!s.equals("")) {
                             String[] os = s.split(",");
                             for (String o : os) {
-                                if (cart.get(o.split("-")[0]) == null) {
+                                if (cart.get(o.split(":")[0]) == null) {
                                     ArrayList<String> i = new ArrayList<String>();
-                                    i.add(o.split("-")[1]);
-                                    cart.put(o.split("-")[0], i);
-                                } else cart.get(o.split("-")[0]).add(o.split("-")[1]);
+                                    i.add(o.split(":")[1]);
+                                    cart.put(o.split(":")[0], i);
+                                } else cart.get(o.split(":")[0]).add(o.split(":")[1]);
                             }
                         }
                     }
@@ -70,7 +69,7 @@ public class Cart {
         DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("users").child(userId).child("cart");
         for (String k:cart.keySet()) {
             for (String id:cart.get(k)) {
-                s+=k+"-"+id+",";
+                s+=k+":"+id+",";
             }
         }
         s = s.substring(0,s.length()-1);
@@ -84,7 +83,7 @@ public class Cart {
         DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("users").child(userId).child("cart");
         for (String k:cart.keySet()) {
             for (String id:cart.get(k)) {
-                s+=k+"-"+id+",";
+                s+=k+":"+id+",";
             }
         }
         if(!s.equals("")) s = s.substring(0,s.length()-1);

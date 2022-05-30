@@ -198,7 +198,7 @@ public class F_Home extends Fragment {
                     ArrayList<mItem> mItems = Home.categories.get(CategoryId).getItems();
                     viewHolder1.getItemName().setText(mItems.get(Holder.getAdapterPosition()).getName());
                     viewHolder1.getItemPrice().setText(mItems.get(Holder.getAdapterPosition()).getPrice()+" DZD");
-                    viewHolder1.getItemOrder().setText(mItems.get(Holder.getAdapterPosition()).getOrderNumber()+" sold");
+                    viewHolder1.getItemOrder().setText(mItems.get(Holder.getAdapterPosition()).getOrderNumber()+" order");
 
                     mItem.getItemImg(mItems.get(Holder.getAdapterPosition()).getImgName(), new GetImage() {
                         @Override
