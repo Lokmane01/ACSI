@@ -2,6 +2,8 @@
 <resources>
     <color name="colorPrimary">#16D3DA</color>
     <color name="colorPrimaryVariant">#16D3DA</color>
+    <color name="colorB">#6E6E6E</color>
+    <color name="colorE">#ccc</color>
 
     <color name="purple_200">#FFBB86FC</color>
     <color name="purple_500">#FF6200EE</color>
