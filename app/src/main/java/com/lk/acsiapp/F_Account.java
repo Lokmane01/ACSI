@@ -21,6 +21,7 @@ public class F_Account extends Fragment {
     private TextView aPhoneNumber;
 
     private LinearLayout aOrders;
+    private LinearLayout ManageAddress;
     private LinearLayout logOut;
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,Bundle savedInstanceState) {
@@ -30,6 +31,7 @@ public class F_Account extends Fragment {
         aFullName = view.findViewById(R.id.aFullName);
         aPhoneNumber = view.findViewById(R.id.aPhoneNumber);
 
+        ManageAddress = view.findViewById(R.id.ManageAddress);
         aOrders = view.findViewById(R.id.aOrders);
         logOut = view.findViewById(R.id.logOut);
 
@@ -53,6 +55,12 @@ public class F_Account extends Fragment {
             @Override
             public void onClick(View view) {
                 Home.home.goTo(new F_Orders());
+            }
+        });
+        ManageAddress.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Home.home.goTo(new F_MangeAddress());
             }
         });
         logOut.setOnClickListener(new View.OnClickListener() {

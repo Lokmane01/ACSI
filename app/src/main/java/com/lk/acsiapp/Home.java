@@ -16,6 +16,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
@@ -101,6 +102,9 @@ public class Home extends AppCompatActivity {
         }
     }
 
+    public void showText(String s){
+        Toast.makeText(this,s,Toast.LENGTH_LONG).show();
+    }
     public void showNav(Boolean b){
         if(b){
             topNav.setVisibility(View.VISIBLE);
