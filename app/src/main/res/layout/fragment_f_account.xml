@@ -41,6 +41,16 @@
                 android:textSize="16dp"
                 android:textStyle="bold"/>
         </LinearLayout>
+        <Button
+            android:id="@+id/EditProfile"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:textAllCaps="false"
+            android:textColor="@color/colorPrimary"
+            android:backgroundTint="#e6fcfc"
+            android:elevation="0dp"
+            android:text="Edit"/>
     </LinearLayout>
 
     <View

@@ -9,6 +9,7 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -20,6 +21,7 @@ public class F_Account extends Fragment {
     private TextView aFullName;
     private TextView aPhoneNumber;
 
+    private Button EditProfile;
     private LinearLayout aOrders;
     private LinearLayout ManageAddress;
     private LinearLayout logOut;
@@ -31,6 +33,7 @@ public class F_Account extends Fragment {
         aFullName = view.findViewById(R.id.aFullName);
         aPhoneNumber = view.findViewById(R.id.aPhoneNumber);
 
+        EditProfile = view.findViewById(R.id.EditProfile);
         ManageAddress = view.findViewById(R.id.ManageAddress);
         aOrders = view.findViewById(R.id.aOrders);
         logOut = view.findViewById(R.id.logOut);
@@ -51,6 +54,12 @@ public class F_Account extends Fragment {
             }
         });
 
+        EditProfile.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Home.home.goTo(new F_EditProfile());
+            }
+        });
         aOrders.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {

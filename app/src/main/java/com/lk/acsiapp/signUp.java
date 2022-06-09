@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.util.Patterns;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -14,11 +15,11 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DatabaseReference;
 
 public class signUp extends AppCompatActivity {
-    TextView firstName;
-    TextView lastName;
-    TextView email;
-    TextView phoneNumber;
-    TextView pass;
+    private EditText firstName;
+    private EditText lastName;
+    private EditText email;
+    private EditText phoneNumber;
+    private EditText pass;
     Button signUp;
     TextView signIn;
     FirebaseAuth auth;

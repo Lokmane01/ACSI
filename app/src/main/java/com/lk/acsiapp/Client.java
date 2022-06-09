@@ -91,6 +91,16 @@ public class Client {
             @Override
             public void onComplete(@NonNull Task<DataSnapshot> task) {
                 if(task.isSuccessful())getP.get(task.getResult().getValue(Client.class));
+                else getP.get(null);
+            }
+        });
+    }
+    public static void updateProfile(String userId, Client client, Status status){
+        DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("users").child(userId).child("profile");
+        ref.setValue(client).addOnCompleteListener(new OnCompleteListener<Void>() {
+            @Override
+            public void onComplete(@NonNull Task<Void> task) {
+                status.getStatus(task.isSuccessful());
             }
         });
     }
