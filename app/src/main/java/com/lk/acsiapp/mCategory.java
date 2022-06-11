@@ -3,6 +3,7 @@ package com.lk.acsiapp;
 import android.app.Activity;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.util.Log;
 import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
@@ -12,8 +13,10 @@ import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
 
@@ -82,18 +85,19 @@ public class mCategory {
     public static void getAllCategories(GetCategories getCategories){
         DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("mCategories");
         ArrayList<mCategory> mCategories = new ArrayList<mCategory>();
-        ref.get().addOnCompleteListener(new OnCompleteListener<DataSnapshot>() {
+        ref.addValueEventListener(new ValueEventListener() {
             @Override
-            public void onComplete(@NonNull Task<DataSnapshot> task) {
-                if(task.isSuccessful())
-                    for(DataSnapshot ds:task.getResult().getChildren()){
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                mCategories.clear();
+                if(snapshot.hasChildren())
+                    for(DataSnapshot ds:snapshot.getChildren()){
                         mCategory m = new mCategory(ds.child("id").getValue(String.class), ds.child("name").getValue(String.class), ds.child("imgName").getValue(String.class), ds.child("position").getValue(int.class));
                         if(ds.child("items").hasChildren()) mItem.getCategoryItems(m.getId(), new mItem.GetItems() {
                             @Override
                             public void getAll(ArrayList<mItem> items) {
                                 m.setItems(items);
                                 mCategories.add(m);
-                                if(mCategories.size()==task.getResult().getChildrenCount())
+                                if(mCategories.size()==snapshot.getChildrenCount())
                                     getCategories.getAll(mCategories);
                             }
                         });
@@ -103,6 +107,10 @@ public class mCategory {
                             m.setItems(items);
                         }
                     }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
             }
         });
 

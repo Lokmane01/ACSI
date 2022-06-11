@@ -219,18 +219,19 @@ public class F_Orders extends Fragment {
                     return false;
                 }
             });
+            final int[] oldQ = {items.get(Holder.getAdapterPosition()).getQuantity()};
             viewHolder.getoItemQuantityAdd().setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
+                    Home.home.showText(""+ oldQ[0]);
                     mCategory category = Home.categories.stream().filter(mCategory -> items.get(Holder.getAdapterPosition()).getcId().equals(mCategory.getId())).findFirst().orElse(null);
                     mItem item = category.getItems().stream().filter(mItem -> items.get(Holder.getAdapterPosition()).getiId().equals(mItem.getId())).findFirst().orElse(null);
-                    if(item.getAvailableNumber()>items.get(Holder.getAdapterPosition()).getQuantity()) {
+                    if(item.getAvailableNumber()>items.get(Holder.getAdapterPosition()).getQuantity()- oldQ[0]) {
                         items.get(Holder.getAdapterPosition()).setQuantity(items.get(Holder.getAdapterPosition()).getQuantity() + 1);
                         viewHolder.getoItemQuantityN().setText("" + items.get(Holder.getAdapterPosition()).getQuantity());
                     }
                 }
             });
-            int oldQ = items.get(Holder.getAdapterPosition()).getQuantity();
             viewHolder.getoItemQuantityRemove().setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
@@ -251,8 +252,9 @@ public class F_Orders extends Fragment {
                                 mCategory category = Home.categories.stream().filter(mCategory -> items.get(Holder.getAdapterPosition()).getcId().equals(mCategory.getId())).findFirst().orElse(null);
                                 mItem item = category.getItems().stream().filter(mItem -> items.get(Holder.getAdapterPosition()).getiId().equals(mItem.getId())).findFirst().orElse(null);
                                 DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("mCategories").child(category.getId()).child("items").child(items.get(Holder.getAdapterPosition()).getiId());
-                                ref.child("availableNumber").setValue(item.getAvailableNumber()-items.get(Holder.getAdapterPosition()).getQuantity()+oldQ);
-                                ref.child("orderNumber").setValue(item.getOrderNumber()+items.get(Holder.getAdapterPosition()).getQuantity()-oldQ);
+                                ref.child("availableNumber").setValue(item.getAvailableNumber()-items.get(Holder.getAdapterPosition()).getQuantity()+ oldQ[0]);
+                                ref.child("orderNumber").setValue(item.getOrderNumber()+items.get(Holder.getAdapterPosition()).getQuantity()- oldQ[0]);
+                                oldQ[0] = item.getOrderNumber()+items.get(Holder.getAdapterPosition()).getQuantity()- oldQ[0];
 
                                 viewHolder.getoItemQuantity().setText("" + items.get(Holder.getAdapterPosition()).getQuantity());
                                 viewHolder.getoItemQuantity().setVisibility(View.VISIBLE);
