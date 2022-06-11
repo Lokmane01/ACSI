@@ -21,6 +21,8 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -228,6 +230,7 @@ public class F_Orders extends Fragment {
                     }
                 }
             });
+            int oldQ = items.get(Holder.getAdapterPosition()).getQuantity();
             viewHolder.getoItemQuantityRemove().setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
@@ -244,6 +247,13 @@ public class F_Orders extends Fragment {
                         @Override
                         public void getStatus(boolean status) {
                             if(status){
+
+                                mCategory category = Home.categories.stream().filter(mCategory -> items.get(Holder.getAdapterPosition()).getcId().equals(mCategory.getId())).findFirst().orElse(null);
+                                mItem item = category.getItems().stream().filter(mItem -> items.get(Holder.getAdapterPosition()).getiId().equals(mItem.getId())).findFirst().orElse(null);
+                                DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("mCategories").child(category.getId()).child("items").child(items.get(Holder.getAdapterPosition()).getiId());
+                                ref.child("availableNumber").setValue(item.getAvailableNumber()-items.get(Holder.getAdapterPosition()).getQuantity()+oldQ);
+                                ref.child("orderNumber").setValue(item.getOrderNumber()+items.get(Holder.getAdapterPosition()).getQuantity()-oldQ);
+
                                 viewHolder.getoItemQuantity().setText("" + items.get(Holder.getAdapterPosition()).getQuantity());
                                 viewHolder.getoItemQuantity().setVisibility(View.VISIBLE);
                                 viewHolder.getoEdit().setVisibility(View.GONE);

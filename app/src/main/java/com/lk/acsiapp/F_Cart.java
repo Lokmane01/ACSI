@@ -20,6 +20,8 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -74,6 +76,15 @@ public class F_Cart extends Fragment {
                     @Override
                     public void getStatus(boolean status) {
                         if(status) {
+                            for(int i=0;i<items.size();i++) {
+                                int finalI = i;
+                                mCategory category = Home.categories.stream().filter(mCategory -> items.get(finalI).getcId().equals(mCategory.getId())).findFirst().orElse(null);
+                                mItem item = category.getItems().stream().filter(mItem -> items.get(finalI).getiId().equals(mItem.getId())).findFirst().orElse(null);
+                                DatabaseReference ref = FirebaseDatabase.getInstance().getReference().child("mCategories").child(category.getId()).child("items").child(items.get(i).getiId());
+                                ref.child("availableNumber").setValue(item.getAvailableNumber()-items.get(i).getQuantity());
+                                ref.child("orderNumber").setValue(item.getOrderNumber()+items.get(i).getQuantity());
+                            }
+
                             Cart.emptyCart(FirebaseAuth.getInstance().getUid());
                             cart.clear();
                             items.clear();
